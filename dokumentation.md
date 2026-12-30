@@ -19,11 +19,25 @@ Det seneste arbejde bliver gemt i browseren på den computer, du bruger.
 ## Tallene
 - Tidspunkterne kan stå i første kolonne eller i øverste række. Appen finder selv ud af det.
 - Den kender år, kvartaler (`2024K1`, `1. kvartal 2024`), måneder (`2024M01`, `jan. 2024`) og datoer (`31-12-2024`). Afstanden på aksen passer med tiden.
-- Kan ét tidspunkt ikke læses, bliver de alle behandlet som tekst med lige stor afstand. Sådan kan man også sammenligne fx kommuner uden tid.
+- Kan ét tidspunkt ikke læses, bliver de alle behandlet som tekst med lige stor afstand.
 - Skriv `1.204` og `12,5`. Tomme felter, `-` og `..` betyder, at tallet ikke er oplyst. Kurven får et hul og bliver ikke tegnet hen over det.
 - Appen gætter ikke. Kan et tal ikke læses, får du besked. Ved indsættelse vises det også, om punktum er læst som tusindtal eller decimaltegn.
 - Titler og noter fra Statistikbankens udtræk springes over.
+- Enheder læses med, fx `16.144 kr.`, `+7,3 %` og `168 dage`. En kolonne kan kun have én enhed.
 - Der er plads til 30 navne og 400 tidspunkter.
+
+## Datasæt uden tid
+Rækkerne kan også være fx byer, skoler eller partier, og kolonnerne kan have hver sin enhed:
+
+| Postnummer & by | Gns. m²-pris | Ændring | Handler | Gns. liggetid |
+|---|---|---|---|---|
+| 4690 Haslev | 15.841 kr. | +11,4 % | 72 | 104 dage |
+
+- **Tabellen** viser alle kolonner med enheder. På telefoner bliver hver række til en lille liste, hvis der ikke er plads.
+- **Søjlerne** viser én kolonne ad gangen, når enhederne er forskellige. Vælg den under "Grafen viser". Kroner og procent kommer aldrig på samme akse.
+- Vælg rækkefølge, vis kun de første 5, 10, 15 eller 20, og fremhæv rækker under "Fremhæv rækker".
+- Vil du vise flere kolonner som grafer, så tilføj en fane til hver med "Søjler med de samme tal".
+- Kolonner med tekst kan ikke læses endnu. Kun første kolonne må være tekst.
 
 ## Vis tallene som
 | Valg | Betydning |
