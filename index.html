@@ -1,0 +1,524 @@
+<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graf- og talværksted</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7efe3;font:14px system-ui;color:#231f20}[hidden]{display:none!important}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#231f20;padding:15px 3%;color:white}
+strong{font-size:22px;letter-spacing:-1px}small{color:#fcf9f4;margin-right:auto}
+main{display:grid;grid-template-columns:340px 1fr;max-width:1360px;margin:auto}aside{background:#fcf9f4;padding:20px}article{padding:18px;min-width:0}
+button,input,select,textarea{font:inherit;border:1px solid #dcd4c8;border-radius:7px;background:white;color:#231f20;padding:10px}
+button{cursor:pointer;font-weight:600}button:hover{background:#ffe3bf}button:disabled{opacity:.45;cursor:default;background:white}
+button[aria-pressed=true]{background:#231f20;color:white;border-color:#231f20}header button{color:#231f20;background:#f58b1b;border:0}
+:focus-visible{outline:3px solid #f58b1b;outline-offset:2px}
+label,.lab{display:block;font-weight:600;margin:0 0 15px;font-size:13px}input:not([type=checkbox]),select,textarea{width:100%;margin-top:5px;font-weight:400;font-size:14px}
+input::placeholder,textarea::placeholder{color:#756d65}input[type=checkbox]{accent-color:#f58b1b}p{line-height:1.55;font-size:13px;color:#363330}
+nav,footer{justify-content:space-between}nav{margin-bottom:13px}nav div,.gem{display:flex;gap:6px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #dcd4c8;margin:18px 0}#status{font-size:12px;color:#363330;flex:1;min-width:150px}
+dialog{border:none;border-radius:12px;width:min(540px,95%);color:inherit}dialog::backdrop{background:#231f2099}dialog textarea{height:190px;margin:8px 0 12px}#code{font:12px monospace;height:160px}
+.to{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}.to button{display:flex;align-items:center;justify-content:center;gap:8px}
+#punkter{list-style:none;margin:8px 0 10px;padding:0}
+#punkter>li{background:white;border:1px solid #dcd4c8;border-radius:9px;padding:10px;margin-bottom:9px}#punkter>li:focus-within{border-color:#f58b1b}
+.top{display:flex;gap:6px;align-items:center}.top input{margin:0!important;flex:1;min-width:0;font-weight:600!important}
+.sym{padding:4px;width:42px;height:42px;flex:none;display:grid;place-items:center}.sym svg{display:block}
+#punkter textarea{margin-top:6px;resize:vertical;min-height:66px;line-height:1.4;field-sizing:content}
+.vaelg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.vaelg button{padding:5px 0;display:grid;place-items:center;min-height:40px;font-size:11px;font-weight:500}.vaelg button[aria-pressed=true]{background:#ffe3bf;color:#231f20;border-color:#f58b1b}
+.bund{display:flex;gap:6px;margin-top:6px}.bund button{padding:5px 10px;font-size:12px}.bund button:last-child{margin-left:auto}.bund label{margin:0 0 0 4px;font-size:12px;font-weight:500;align-self:center;display:flex;gap:5px;align-items:center}.bund input{margin:0}
+.knap{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:18px}.knap #ny{grid-column:1/-1}
+#paper{min-height:200px}#paper svg{box-shadow:0 3px 20px #231f2012;margin:0 auto}#paper [data-i]{cursor:pointer}#paper .k:hover{opacity:.75}
+.kar{display:grid;gap:4px;margin-top:6px}.kar button{padding:0;min-height:34px;font-size:13px;min-width:0}.kar button[aria-pressed=true]{background:#ffe3bf;color:#231f20;border-color:#f58b1b}
+#punkter .u{margin-top:6px}.vaelg b{grid-column:1/-1;font-size:11px;margin-top:4px}.vaelg .std{grid-column:1/-1;min-height:32px}#hoved{display:flex;align-items:center;gap:10px;width:100%;margin-top:5px;text-align:left;padding:6px 10px}#hoved svg{flex:none}.fl label{margin:0 0 8px;font-weight:500}.fl{margin-bottom:15px}
+#msg{background:#231f20;color:#fcf9f4;border-radius:7px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}#msg button{padding:4px 10px}
+article footer{margin-top:14px}#version{text-align:center;margin:0;padding:18px 10px;font-size:12px;color:#5f5852}
+#mobilramme{width:375px;max-width:100%;border:1px solid #dcd4c8;border-radius:7px;margin:0 auto 14px;overflow:auto;max-height:65vh}
+@media(min-width:731px){article{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}}
+@media(max-width:730px){main{display:flex;flex-direction:column}article{padding:10px}header button,button{font-size:12px;padding:8px}aside{padding:14px}input:not([type=checkbox]),select,textarea{font-size:16px}}
+.tre{grid-template-columns:1fr 1fr 1fr}.tre button{padding:10px 4px;gap:6px}.knap #ny{grid-column:auto}.knap button{padding:10px 6px}.note{margin:6px 0 0;font-weight:400;font-size:12px;line-height:1.4;color:#5f5852}
+.farver{display:flex;gap:6px;margin-top:5px}.farver select{margin:0;flex:1;min-width:0}.farver input{margin:0;width:52px!important;height:auto;padding:4px;flex:none}
+#valg{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}#valg button{padding:5px 8px;font-size:13px}#valg span{color:#756d65;font-weight:400}#nytvalg{display:flex;gap:6px;margin-top:6px}#nytvalg input{margin:0;min-width:0}
+.par{display:flex;gap:8px;margin-top:6px;align-items:center}.par select{margin:0;flex:1;min-width:0;padding:8px}.par label{margin:0;font-size:12px;font-weight:500;display:flex;gap:5px;align-items:center;white-space:nowrap}
+.fv{display:flex;gap:8px;align-items:center;margin-top:6px;min-height:34px}.fv span{font-size:13px;font-weight:500}.fv input{width:46px!important;height:32px;padding:3px!important;margin:0!important;flex:none}.fv button{padding:5px 9px;font-size:12px}.fv .sn{width:auto!important;flex:1;min-width:0;height:auto;padding:7px 9px!important}
+#punkter>li>input{margin:0;font-weight:600}.tal{display:grid;grid-template-columns:auto 1fr 36px;gap:5px 8px;align-items:center;margin-top:8px}.tal span{font-weight:600;font-size:13px;max-width:90px;overflow:hidden;text-overflow:ellipsis}.tal>input{margin:0!important;padding:7px 9px!important;min-width:0}.tal>button{padding:6px 0}.tal>button[aria-pressed=true]{background:#ffe3bf;color:#231f20;border-color:#f58b1b}.mere{grid-column:1/-1;border-left:3px solid #f58b1b;padding-left:8px;margin-bottom:5px}
+[aria-invalid=true]{border-color:#c0392b!important;background:#fdeeee!important}.fejl{color:#a02a1e}.lokal{display:grid;grid-template-columns:62px 1fr 38px 34px;gap:5px;margin:8px 0}.lokal input{margin:0;min-width:0;padding:8px 7px}.lokal input[type=color]{padding:3px;height:100%}.lokal button{padding:0}summary{cursor:pointer;margin-bottom:8px}
+@media(max-width:730px){.tal>input,.lokal input{font-size:16px!important}}
+.faner{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 16px;border-bottom:1px solid #d3cbbd;margin-bottom:12px}.fane{display:flex;align-items:center;max-width:100%;border-bottom:3px solid transparent;margin-bottom:-1px}
+.faner button{background:none;border:0;border-radius:4px;padding:8px 2px;font-weight:500;color:#5f5852}.faner button:hover{background:none;color:#231f20}.fane>button:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.fane.valgt{border-color:#f58b1b}.fane.valgt>button:first-child{font-weight:700;color:#231f20}.fane .mere3{padding:8px 6px;margin-left:2px}.fane.skjult>button:first-child{text-decoration:line-through}.fane small{color:#5f5852;margin:0 0 0 5px;white-space:nowrap}.fane input{width:170px;margin:3px 0;padding:5px 8px}.faner #nyfane{font-size:18px;line-height:1;padding:8px 10px}
+.mere label{display:flex;gap:6px;align-items:center;margin:8px 0 0;font-size:13px;font-weight:500}.mere label input{width:auto;margin:0}
+textarea[data-s=maal],textarea[data-s=bem]{resize:none;field-sizing:content;min-height:41px;max-height:180px;line-height:1.4}
+.faner.ene{border:0;margin-bottom:6px}.faner.ene #nyfane{font-size:13px;padding:4px 2px}
+.fane.foer{box-shadow:-3px 0 #f58b1b}.fane.efter{box-shadow:3px 0 #f58b1b}
+#menu{position:fixed;z-index:20;background:white;border:1px solid #dcd4c8;border-radius:9px;box-shadow:0 6px 24px #231f2026;padding:5px;display:grid;min-width:210px}#menu button{border:0;text-align:left;font-weight:500;padding:9px 10px}
+.faelles{margin-bottom:15px}.faelles label{margin-bottom:8px}
+.data{background:#fcf9f4;border:1px solid #dcd4c8;border-radius:9px;padding:14px;margin-top:16px}.data h2{font-size:15px;margin:0;flex:1}.data .hd{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.data .hd button{padding:7px 10px;font-size:12px}
+#ark{overflow:auto;max-height:420px}#ark table{border-collapse:collapse}#ark td,#ark th{padding:0;border:1px solid #dcd4c8;background:white}#ark thead th{position:sticky;top:0;z-index:2}#ark input{margin:0;border:0;border-radius:0;padding:8px;width:104px;text-align:right;background:none;font-size:13px}
+#ark tr>:first-child input{text-align:left;font-weight:600;width:118px}#ark thead input{font-weight:600}#ark .x{border:0;padding:4px 8px;color:#5f5852;font-weight:400;background:none;border-radius:0}#ark .xr{border:0;background:none}
+.serie{display:grid;grid-template-columns:1fr 42px 42px;gap:6px;margin-top:6px}.serie input{margin:0!important;min-width:0}.serie input[type=color]{width:42px!important;height:100%;padding:4px}.serie button{padding:0;font-size:17px}.serie button[aria-pressed=true]{background:#ffe3bf;color:#231f20;border-color:#f58b1b}
+.mark{background:white;border:1px solid #dcd4c8;border-radius:9px;padding:9px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr 34px;gap:6px}.mark input{margin:0!important;min-width:0}.mark .m1{grid-column:1/-1}.mark button{padding:0}
+summary{cursor:pointer;font-weight:600;font-size:13px}details.lab{border-top:1px solid #dcd4c8;padding-top:14px}details.lab[open]>summary{margin-bottom:12px}.fl label{display:flex;gap:7px;align-items:center;font-weight:500;margin-bottom:10px}.fl input{width:auto;margin:0}
+.gt-faner{font-weight:400}.faner #nyfane,.faner:not(.ene) #nyfane{font-size:13px}#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;margin:0;width:max-content;max-width:min(680px,94vw);box-shadow:0 6px 24px #231f2040}#fanenavn{width:150px!important;margin:0!important;padding:5px 7px!important}.serie .sg{grid-column:1/-1;font-size:12px!important;padding:7px 10px}
+#paper>*{box-shadow:0 3px 20px #231f2012}#paper svg{box-shadow:none}#indtekst{font:12px/1.5 monospace!important;white-space:pre}
+</style>
+<header><strong>◈ Graf- og talværksted</strong><small>● Offline</small><button id="export">Kopiér embed-kode</button></header>
+<main><aside>
+<label id="ftitel">Overskrift på fanerne<select data-s="mode"><option value="faelles">Fælles over alle faner</option><option value="egen">Egen på hver fane</option><option value="begge">Fælles og egen på hver fane</option></select></label>
+<label data-tm="f"><span>Overskrift</span><input data-s="ptitle" maxlength="110" placeholder="Fx: Huspriserne er steget mest i Næstved"></label>
+<label data-tm="f"><span>Forklaring</span><input data-s="plegend" maxlength="240" placeholder="Valgfri linje under overskriften"></label>
+<label data-tm="e"><span>Overskrift på denne fane</span><input data-s="title" maxlength="110"></label>
+<label data-tm="e"><span>Forklaring på denne fane</span><input data-s="legend" maxlength="240" placeholder="Valgfri"></label>
+<div class="lab" role="group" aria-label="Visning">Visning i denne fane<div class="to tre"><button data-v="kurve"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 13L6 7L10 10L15 2"/></svg>Kurve</button><button data-v="soejler"><svg width="16" height="16" fill="currentColor"><path d="M1 9H4V15H1ZM6.5 5H9.5V15H6.5ZM12 1H15V15H12Z"/></svg>Søjler</button><button data-v="tabel"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 2H15V14H1ZM1 6H15M6 6V14"/></svg>Tabel</button></div></div>
+<div class="fl" id="funder"><label><input data-s="under" type="checkbox"> Vis også tabellen under grafen</label></div>
+<div id="fsoejle"><label>Søjlerne er<select data-s="soejle"><option value="gruppe">Grupperet</option><option value="hver">Hver for sig</option><option value="stabel">Stablet</option><option value="procent">Stablet til 100 procent</option><option value="stabelgruppe">Stablet i grupper</option></select><p class="note" id="snote"></p></label>
+<div class="lab" role="group" aria-label="Retning"><div class="to"><button data-r="staa"><svg width="16" height="16" fill="currentColor"><path d="M1 9H4V15H1ZM6.5 5H9.5V15H6.5ZM12 1H15V15H12Z"/></svg>Stående</button><button data-r="ligge"><svg width="16" height="16" fill="currentColor"><path d="M1 1H7V4H1ZM1 6.5H11V9.5H1ZM1 12H15V15H1Z"/></svg>Liggende</button></div></div>
+<div class="fl"><label><input data-s="vtal" type="checkbox"> Skriv tallene på søjlerne</label></div></div>
+<label>Vis tallene som<select data-s="som"><option value="tal">Tallene, som de er</option><option value="indeks">Indeks</option><option value="siden">Ændring i procent siden</option><option value="forrige">Ændring i procent fra tidspunktet før</option></select></label>
+<label id="fbasis"><span></span><select data-s="basis" id="basis"></select></label>
+<label>Tallene viser<textarea data-s="maal" maxlength="300" rows="1" placeholder="Fx: Kvadratmeterpris for solgte villaer i kroner"></textarea></label>
+<div class="to" style="margin-bottom:15px"><label style="margin:0" id="fenhed">Enhed efter tallet<input data-s="enhed" maxlength="14" placeholder="Fx kr. eller %"></label><label style="margin:0">Decimaler<select data-s="dec"><option value="auto">Automatisk</option><option>0</option><option>1</option><option>2</option></select></label></div>
+<label id="fakse">Aksen begynder<select data-s="akse"><option value="nul">Ved 0</option><option value="tilpas">Tilpasset tallene</option></select></label>
+<div class="fl" id="fudv"><label><input data-s="udvikling" type="checkbox"> Vis den samlede ændring ved navnene</label></div>
+<div class="lab">Navne og farver<div id="serier"></div><p class="note">Tryk på ☆ for at fremhæve. De andre bliver grå.</p></div>
+<details class="lab" id="fmark"><summary>Markeringer på kurven</summary><p class="note">Skriv ét tidspunkt for en streg eller to for en periode.</p><div id="mark"></div><button id="nymark" style="margin-top:8px">+ Tilføj markering</button></details>
+<details class="lab" id="ftabel" open><summary>Tabellen</summary>
+<label>Rækkerne er<select data-s="ret"><option value="serier">Navnene, fx kommuner</option><option value="tid">Tidspunkterne, fx år</option></select></label>
+<label id="fkol">Kolonner med tal<select data-s="kol"><option value="2">Første og sidste</option><option value="3">3</option><option value="4">4</option><option value="6">6</option><option value="alle">Så mange, der er plads til</option></select></label>
+<label id="fsort">Rækkefølge<select data-s="sort"><option value="data">Som i tallene</option><option value="sidst">Højeste nyeste tal øverst</option><option value="aendring">Største ændring øverst</option><option value="navn">Alfabetisk</option></select></label>
+<label id="ftaend">Ændring fra første til sidste<select data-s="aendring"><option value="procent">I procent</option><option value="antal">I tal</option><option value="ingen">Vis ikke</option></select></label>
+<div class="fl" id="fmini"><label><input data-s="mini" type="checkbox"> Vis minikurver</label></div></details>
+<details class="lab" id="fud"><summary>Udseende</summary>
+<label>Bredde<select data-s="bredde"><option value="bred">Bred, som hele spalten</option><option value="smal">Smal, som en faktaboks</option></select></label>
+<label>Baggrund<select data-s="bg"><option value="#fcf9f4">Creme</option><option value="#ffffff">Hvid</option></select></label></details>
+<label>Bemærkning nederst<textarea data-s="bem" maxlength="600" rows="2" placeholder="Fx forbehold for tallene. Tomt felt: vises ikke"></textarea></label>
+<label>Kilde nederst til venstre<input data-s="kilde" maxlength="110" placeholder="Fx: Kilde: Danmarks Statistik"></label>
+<label>Kredit nederst til højre<input data-s="kredit" maxlength="40" placeholder="Tomt felt: vises ikke"></label>
+<div class="gem"><button id="eks">Vis et eksempel</button><button id="reset">Ny grafik</button></div></aside>
+<article><div id="msg" role="alert" hidden><span></span><button>OK</button></div>
+<nav><b>Grafik</b><span id="status" role="status"></span><div><button id="undo" title="Fortryd (Ctrl/⌘ + Z)">Fortryd</button><button id="redo" title="Gentag (Ctrl/⌘ + Skift + Z)">Gentag</button></div></nav>
+<div id="faner" class="faner" role="group" aria-label="Faner"></div>
+<div id="paper"></div>
+<footer><div class="gem"><button id="test" aria-pressed="false">Test embed-kode</button><button id="mobilvis">Vis mobiludgave</button><button data-gem="svg">Gem SVG</button><button data-gem="png">Gem PNG</button><button data-gem="pdf">Gem PDF</button><button data-gem="html">Gem HTML</button><button data-gem="json">Gem projekt</button><button id="open">Åbn projekt</button><input id="file" type="file" accept=".json,application/json" hidden></div></footer>
+<section class="data"><div class="hd"><h2>Tallene <span id="delt" style="font-weight:400;font-size:12px;color:#5f5852"></span></h2><button id="ind">Indsæt fra regneark</button><button id="csv">Åbn CSV-fil</button><button id="nyr">+ Række</button><button id="nyk">+ Kolonne</button><input id="csvfil" type="file" accept=".csv,.tsv,.txt,text/csv" hidden></div><div id="ark"></div></section></article></main>
+<p id="version"></p>
+<dialog id="mobil"><b>Sådan ser grafikken ud på en telefon</b><p>Telefonen er 375 pixel bred.</p><div id="mobilramme"></div><footer><button id="mobilluk">Luk</button></footer></dialog>
+<dialog id="modal"><b>Indsæt på en anden side</b><select id="format" aria-label="Type"><option value="0">Iframe · standard</option><option value="1">HTML og SVG uden iframe</option><option value="2">Kun den aktuelle fane · ren SVG</option></select><p id="info"></p><textarea id="code" readonly aria-label="Embed-kode"></textarea><footer><button id="close">Luk</button><button id="copy">Kopiér kode</button></footer></dialog>
+<dialog id="inddialog"><b>Indsæt tal</b><p>Kopiér cellerne i Excel, Google Sheets eller Statistikbanken, og sæt dem ind her. Tag overskrifterne med. De nuværende tal bliver erstattet.</p><textarea id="indtekst" aria-label="Tal fra regneark" placeholder="År	Næstved	Faxe
+2024	…	…
+2025	…	…"></textarea>
+<div class="to"><label>Tidspunkterne står<select id="indret"><option value="auto">Find selv ud af det</option><option value="kol">I første kolonne</option><option value="rk">I øverste række</option></select></label><label>Decimaltegn<select id="inddec"><option value="auto">Find selv ud af det</option><option value=",">Komma: 1.204,5</option><option value=".">Punktum: 1,204.5</option></select></label></div>
+<p id="indinfo" role="status"></p><footer><button id="indluk">Luk</button><button id="indok">Indsæt</button></footer></dialog>
+<script>
+'use strict';
+/* Versionsnummer og standardkredit rettes her */
+const VERSION='1.0',KREDIT='Grafik: Robert Hendel',FONT='Helvetica,Arial,sans-serif',MAXS=30,MAXP=400,MAXM=8,MAXF=12;
+const $=id=>document.getElementById(id),clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+/* ---------- Tilstand. Et projekt har faner og talsæt. Flere faner kan bruge samme talsæt, så tallene kun rettes ét sted.
+   Talsæt: per: tidspunkter som skrevet. serier: n navn, f egen farve, g søjle i stablede grupper, stor fremhævet, k ét tal eller null pr. tidspunkt.
+   mark: streg (kun fra) eller periode (fra og til). s er den aktive fane, hele projektet og fanens talsæt set som ét objekt ---------- */
+const serie=(n='',k=[],g='')=>({n,f:'',g,stor:false,k}),mærke=()=>Math.random().toString(36).slice(2,10);
+const nytSæt=()=>({per:['','',''],serier:[serie('',[null,null,null]),serie('',[null,null,null])],maal:'',enhed:'',kilde:''});
+const nyGraf=(o={})=>({title:'',legend:'',graf:'kurve',under:false,soejle:'gruppe',retning:'staa',vtal:true,som:'tal',basis:'',dec:'auto',akse:'nul',udvikling:true,ret:'serier',kol:'3',sort:'data',aendring:'procent',mini:true,bem:'',mark:[],...o});
+const nyFane=(name,data,c)=>({id:'t'+mærke(),name,visible:true,data,c:nyGraf(c)});
+function init(){let d='d'+mærke(),a=nyFane('Graf',d),b=nyFane('Tabel',d,{graf:'tabel'});return{v:1,ptitle:'',plegend:'',mode:'faelles',bredde:'bred',bg:'#fcf9f4',kredit:KREDIT,aktiv:a.id,foerst:a.id,tabs:[a,b],sæt:{[d]:nytSæt()}}}
+function EKS(){let p=init(),d=p.tabs[0].data,e='d'+mærke();Object.assign(p,{ptitle:'Huspriserne er steget mest i Kommune A',plegend:'Opdigtet eksempel'});
+p.sæt[d]={per:['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],serier:[serie('Kommune A',[14200,14800,15300,15600,16400,18100,18600,17400,18200,19300]),serie('Kommune B',[10100,10400,10900,11200,11600,12900,13000,12100,12300,12600]),serie('Kommune C',[7800,7900,8100,8000,8400,9300,9500,8900,9000,9200])],maal:'Kvadratmeterpris i kroner',enhed:'kr.',kilde:'Kilde: Opdigtede tal'};
+p.sæt[e]={per:['2021','2022','2023','2024','2025'],serier:[serie('Villaer',[412,365,298,341,376]),serie('Rækkehuse',[96,88,71,84,93]),serie('Lejligheder',[151,139,102,118,144])],maal:'Solgte boliger i Kommune A',enhed:'',kilde:'Kilde: Opdigtede tal'};
+p.tabs[0].name='Priser';p.tabs[0].c.mark=[{fra:'2022',til:'2023',tekst:'Priserne falder'}];p.tabs.splice(1,0,nyFane('Antal salg',e,{graf:'soejler',soejle:'stabel'}));return p}
+let pr=init(),nu=pr.tabs[0];
+const PRK=['ptitle','plegend','mode','bredde','bg','kredit'],SÆTK=['per','serier','maal','enhed','kilde'],lagret=k=>PRK.includes(k)?pr:SÆTK.includes(k)?pr.sæt[nu.data]:nu.c;
+const s=new Proxy({},{get:(_,k)=>lagret(k)[k],set:(_,k,v)=>{lagret(k)[k]=v;return true}});
+/* Kører en funktion, som om fanen var den aktive */
+function med(t,fn){let g=nu;nu=t;try{return fn()}finally{nu=g}}
+function brug(p){pr=p;nu=pr.tabs.find(t=>t.id===pr.aktiv)||pr.tabs[0]}
+/* De faner, læseren får: synlige med mindst ét tal */
+const udgiv=()=>pr.tabs.filter(t=>t.visible&&med(t,()=>data().S.length>0)),først=L=>L.find(t=>t.id===pr.foerst)||L[0],flere=()=>pr.tabs.filter(t=>t.visible).length>1;
+
+/* ---------- Tidspunkter. Returnerer x (år med decimaler), l (tekst i to dele) eller null, når det ikke er et tidspunkt ---------- */
+const MDR=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'],MDV=['jan.','feb.','marts','april','maj','juni','juli','aug.','sep.','okt.','nov.','dec.'];
+function tid(t){t=t.trim().toLowerCase().replace(/\s+/g,' ');let m,Å='((?:1[5-9]|20)\\d\\d)',r=p=>m=t.match(new RegExp('^'+p+'$'));
+let kv=(å,q)=>({x:å+(q-1)/4,l:[q+'. kvt.',''+å],art:'kvartal'}),md=(å,i)=>i>=0&&i<12?{x:å+i/12,l:[MDV[i],''+å],art:'måned'}:null;
+let dg=(å,i,d)=>{let D=new Date(Date.UTC(å,i,d));return D.getUTCMonth()===i&&D.getUTCDate()===d?{x:å+(D-Date.UTC(å,0,1))/(Date.UTC(å+1,0,1)-Date.UTC(å,0,1)),l:[d+'. '+MDV[i],''+å],art:'dag'}:null};
+if(r(Å))return{x:+m[1],l:[m[1]],art:'år'};
+if(r(Å+' ?[kq]([1-4])'))return kv(+m[1],+m[2]);if(r('[kq]([1-4]) ?'+Å)||r('([1-4])\\.? ?(?:kvartal|kvt\\.?|kv\\.?) ?'+Å))return kv(+m[2],+m[1]);
+if(r(Å+' ?m(\\d\\d?)')||r(Å+'[-/](\\d\\d?)'))return md(+m[1],m[2]-1);if(r('(\\d\\d?)[-/]'+Å))return md(+m[2],m[1]-1);
+let nr=n=>/^(jan(uar)?|feb(ruar)?|mar(ts)?|apr(il)?|maj|juni?|juli?|aug(ust)?|sept?(ember)?|okt(ober)?|nov(ember)?|dec(ember)?)$/.test(n)?MDR.indexOf(n.slice(0,3)):-1;
+if(r('([a-zæøå]+)\\.?[ -]'+Å))return md(+m[2],nr(m[1]));if(r(Å+' ([a-zæøå]+)\\.?'))return md(+m[1],nr(m[2]));
+if(r(Å+'-(\\d\\d?)-(\\d\\d?)(?:[t ].*)?'))return dg(+m[1],m[2]-1,+m[3]);if(r('(\\d\\d?)[-./] ?(\\d\\d?)[-./ ]+'+Å))return dg(+m[3],m[2]-1,+m[1]);if(r('(\\d\\d?)\\.? ([a-zæøå]+)\\.? '+Å))return dg(+m[3],nr(m[2]),+m[1]);
+return null}
+
+/* ---------- Tal. null: ikke oplyst. undefined: kan ikke læses. Appen gætter ikke ---------- */
+function læsTal(t,d=','){t=t.replace(/[\s\u00a0\u202f']/g,'').replace(/^kr\.?|(kr\.?|%|pct\.?)$/gi,'').replace(/[−–](?=\d)/,'-');if(!t||/^([-–—]|\.{1,3}|…|n\/?a|x)$/i.test(t))return null;
+let g=d===','?'\\.':',',k=d===','?',':'\\.';if(!new RegExp('^[-+]?(\\d+|\\d{1,3}('+g+'\\d{3})+)('+k+'\\d+)?$').test(t))return undefined;
+let n=+t.replace(new RegExp(g,'g'),'').replace(',','.');return Math.abs(n)<1e15?n:undefined}
+const decimaler=k=>(String(+k.toFixed(2)).split('.')[1]||'').length;
+function fm(k,d){let t=Math.abs(k).toFixed(d),neg=k<0&&+t!==0,[h,r]=t.split('.');return(neg?'-':'')+h.replace(/\B(?=(\d{3})+$)/g,'.')+(r?','+r:'')}
+const feltTal=k=>{if(k==null)return'';let[h,d]=String(Math.abs(k)).split('.');return(k<0?'-':'')+h.replace(/\B(?=(\d{3})+$)/g,'.')+(d?','+d:'')};
+
+/* ---------- De tal, grafikken viser: sorteret efter tid, uden tomme ender og omregnet ---------- */
+const pnavn=p=>p.l.join(' ');
+function data(){let P=s.per.map((t,i)=>({t:t.trim(),i})).filter(p=>p.t).map(p=>{let o=tid(p.t);return{...p,o}}),erTid=P.length>0&&P.every(p=>p.o);
+P=P.map((p,j)=>({i:p.i,t:p.t,x:erTid?p.o.x:j,l:erTid?p.o.l:[p.t],art:erTid?p.o.art:'tekst'}));if(erTid)P.sort((a,b)=>a.x-b.x);
+let S=s.serier.map((q,i)=>({q,i,n:q.n.trim()||'Kolonne '+(i+1),k:P.map(p=>q.k[p.i]??null)})).filter(o=>o.k.some(k=>k!==null)),har=j=>S.some(o=>o.k[j]!==null),a=0,b=P.length;while(a<b&&!har(a))a++;while(b>a&&!har(b-1))b--;
+P=P.slice(a,b);for(let o of S)o.k=o.k.slice(a,b);let bi=Math.max(0,P.findIndex(p=>p.t===s.basis)),væk=[];
+if(s.som!=='tal'){S=S.filter(o=>{let r=o.k,B=r[bi];if(s.som==='forrige')o.k=r.map((k,j)=>j&&k!==null&&r[j-1]!==null&&r[j-1]>0?(k/r[j-1]-1)*100:null);else o.k=r.map(k=>k===null||B===null||B<=0?null:s.som==='indeks'?k/B*100:(k/B-1)*100);let ok=o.k.some(k=>k!==null);if(!ok)væk.push(o.n);return ok});
+if(s.som==='forrige'&&P.length){P=P.slice(1);for(let o of S)o.k=o.k.slice(1);bi=0}}
+let auto=s.som==='tal'?Math.max(0,...S.flatMap(o=>o.k.filter(k=>k!==null).map(decimaler))):1;return{P,S,erTid,bi,væk,d:s.dec==='auto'?auto:+s.dec}}
+const enhed=()=>s.som==='tal'?s.enhed.trim():s.som==='indeks'?'':'%',pp=()=>/%|procent|pct/i.test(s.enhed),mEnhed=(D,k)=>fm(k,D.d)+(enhed()?' '+enhed():'');
+const plus=t=>t.startsWith('-')||/^0(,0+)?$/.test(t)?t:'+'+t;
+/* Ændring fra første til sidste tidspunkt. Tal i procent får procentpoint */
+function skift(D,a,b,hvordan){if(a===null||b===null||a===undefined)return'';if(pp())return plus(fm(b-a,Math.max(1,D.d)))+' pct.point';if(hvordan==='antal')return plus(fm(b-a,D.d));if(a<=0)return'';let p=(b/a-1)*100;return plus(fm(p,Math.abs(p)<10&&p%1?1:0))+' %'}
+const samlet=(D,o)=>{if(!s.udvikling||s.som!=='tal')return'';let j=o.k.findIndex(k=>k!==null),e=ende(o);if(j===e)return'';let t=skift(D,o.k[j],o.k[e]);return t&&t+' siden '+pnavn(D.P[j])};
+const ende=o=>{let j=o.k.length-1;while(j>0&&o.k[j]===null)j--;return j};
+
+/* ---------- Tekst ---------- */
+const ctx=document.createElement('canvas').getContext('2d');
+const width=(t,z,b)=>{ctx.font=(b>=600?'bold ':'')+z+'px '+FONT;return ctx.measureText(t).width};
+/* Deler i linjer. 3 % luft, fordi læserens skrift kan være en anelse bredere end redaktørens */
+/* 8. januar, 10.000 kroner og kl. 14 deles ikke over to linjer */
+const SAMLES=/(\d\.?|\bkl\.) (?=(?:januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december|kroner|kr\.|procent|pct\.|mio\.|mia\.|millioner|milliarder)(?![a-zæøå])|(?<=kl\. )\d)/gi;
+function linjer(t,max,z,b=400){max*=.97;let ud=[];
+for(let afsnit of t.trim().split(/\n+/)){let l='';for(let o of afsnit.trim().replace(SAMLES,'$1\u00a0').split(/[ \t]+/)){let n=l?l+' '+o:o;if(width(n,z,b)<=max){l=n;continue}
+if(l)ud.push(l);while(width(o,z,b)>max){let k=o.length-1;while(k>1&&width(o.slice(0,k)+'-',z,b)>max)k--;ud.push(o.slice(0,k)+'-');o=o.slice(k)}l=o}if(l)ud.push(l)}return ud}
+const txt=(x,y,t,z,b,c,ekstra='')=>'<text x="'+x+'" y="'+ +y.toFixed(1)+'" font-size="'+z+'" font-weight="'+b+'" fill="'+c+'"'+ekstra+'>'+esc(t)+'</text>';
+/* Største skrift op til z, hvor alle teksterne kan være i bredden b */
+const passer=(ts,b,z,fed,min=8)=>{while(z>min&&ts.some(t=>width(t,z,fed)>b*.97))z-=.5;return z};
+
+/* ---------- Farver ---------- */
+const FORM={smal:{w:448,z:17,lh:23,tz:20,kz:10},bred:{w:760,z:18,lh:25,tz:26,kz:10}},SORT='#231f20',GRÅ='#5f5852',SVAG='#cbbfb0',STREG='#dcd4c8',ORANGE='#f58b1b';
+const FARVER=[ORANGE,'#7d7873','#231f20','#0064af','#007365','#7745b4','#c2185b'],STIPLET=['','9 5','3 4','14 4 3 4'];
+const form=()=>s.bredde,midt=' text-anchor="middle"',høj=' text-anchor="end"';
+const rekt=(x,y,w,h,c)=>'<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+c+'"/>';
+const sti=(d,c,b=1,e='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+b+'"'+e+'/>';
+const lys=h=>{let[r,g,b]=[1,3,5].map(i=>{let c=parseInt(h.slice(i,i+2),16)/255;return c<=.03928?c/12.92:((c+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b},påFarve=h=>(lys(h)+.05)/.05>=1.05/(lys(h)+.05)?'#000000':'#ffffff';
+const bland=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+/* Er nogen fremhævet, bliver resten grå. Samme farve igen giver en stiplet linje, så to kurver altid kan skelnes. Farven følger navnet, også når rækkefølgen i tabellen skifter */
+function farvelæg(S){let en=S.some(o=>o.q.stor),nr=0,brugt={};for(let o of S){o.svag=en&&!o.q.stor;o.f=o.svag?SVAG:o.q.f||FARVER[nr%FARVER.length];if(!o.svag){nr++;brugt[o.f]=(brugt[o.f]??-1)+1;o.d=STIPLET[brugt[o.f]%4]}else o.d='';o.bf=o.svag||!brugt[o.f]?o.f:bland(o.f,'#ffffff',Math.min(.7,.4*brugt[o.f]))}return S}
+const hint=(D,o,j)=>'<title>'+esc(o.n+', '+pnavn(D.P[j])+': '+(o.k[j]===null?'ikke oplyst':mEnhed(D,o.k[j])))+'</title>';
+
+/* ---------- Akser ---------- */
+function skala(lo,hi,antal=4){if(lo===hi){hi+=Math.abs(hi)*.1||1;if(lo!==0)lo-=Math.abs(lo)*.1}let r=(hi-lo)/antal,p=10**Math.floor(Math.log10(r)),t=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=r*.999)||r,a=Math.floor(lo/t+1e-9),b=Math.ceil(hi/t-1e-9),T=[];for(let i=a;i<=b;i++)T.push(+(i*t).toPrecision(12));return T}
+const akseTal=T=>{let d=Math.max(...T.map(k=>decimaler(k)));return T.map(k=>fm(k,d))};
+const alleTal=S=>S.flatMap(o=>o.k.filter(k=>k!==null));
+function kurveskala(D){let A=alleTal(D.S),lo=Math.min(...A),hi=Math.max(...A);if(s.som==='indeks'){lo=Math.min(lo,100);hi=Math.max(hi,100)}else if(s.som!=='tal'||s.akse==='nul'){lo=Math.min(lo,0);hi=Math.max(hi,0)}return skala(lo,hi)}
+const beskåret=D=>s.graf!=='soejler'&&s.som==='tal'&&s.akse==='tilpas'&&D.S.length>0&&!kurveskala(D).includes(0);
+/* Tekst under aksen. Ved kvartaler, måneder og dage over mindst to år vises årstallene, ellers tidspunkterne selv. Det sidste kommer altid med */
+function tidstekst(D,X,y,z,plads,v0,h0){let{P}=D,n=P.length,ud='',sp=P[n-1].x-P[0].x;
+if(D.erTid&&P.some(p=>p.art!=='år')&&sp>=2){let Å=[];for(let å=Math.ceil(P[0].x-1e-9);å<=P[n-1].x+1e-9;å++)Å.push(å);let br=width('2025',z,700)*1.03+12,px=Math.abs(X(null,Å.at(-1))-X(null,Å[0]))/Math.max(1,Å.length-1),trin=[1,2,5,10,20,50,100].find(t=>t*px>=br)||100;
+for(let å of Å)if((Å.at(-1)-å)%trin===0){let x=X(null,å);ud+=rekt(x-.5,y-z*1.2,1,5,SORT)+txt(x.toFixed(1),y+z*.2,''+å,z,700,SORT,midt)}return[ud,z*.2]}
+let par=P.some(p=>p.l.length>1),br=Math.max(...P.map(p=>Math.max(...p.l.map(l=>width(l,z,700)))))*1.03+8;if(!D.erTid)br=Math.min(br,Math.max(plads,70));let sidst=Infinity,dyb=1;
+for(let j=n-1;j>=0;j--){let L=par?P[j].l:linjer(P[j].l[0],br-4,z,700).slice(0,4),hb=Math.max(...L.map(l=>width(l,z,700)))*.515,x=clamp(X(j),v0+hb,h0-hb);if(x+hb>sidst)continue;sidst=x-hb-8;dyb=Math.max(dyb,L.length);L.forEach((l,i)=>ud+=txt(x.toFixed(1),y+z*.2+i*z*1.15,l,z,par&&i?400:700,SORT,midt))}return[ud,z*.2+(dyb-1)*z*1.15]}
+
+/* ---------- Kurve. En linje brydes, hvor der mangler et tal ---------- */
+const skjulte=S=>S.length>6?S.filter(o=>o.svag):[];
+function markeringer(D){let find=t=>{if(!t.trim())return null;if(D.erTid){let o=tid(t);return o?o.x:null}let j=D.P.findIndex(p=>p.t.toLowerCase()===t.trim().toLowerCase());return j<0?null:j},a=D.P[0].x,b=D.P.at(-1).x;
+return s.mark.map(m=>({a:find(m.fra),b:find(m.til),t:m.tekst.trim(),tilTom:!m.til.trim()})).filter(m=>m.a!==null&&(m.tilTom||m.b!==null)).map(m=>m.b===null?m:{...m,a:Math.min(m.a,m.b),b:Math.max(m.a,m.b)}).filter(m=>m.b===null?m.a>=a&&m.a<=b:m.b>=a&&m.a<=b).map(m=>({...m,a:Math.max(a,m.a),b:m.b===null?null:Math.min(b,m.b)})).sort((x,y)=>x.a-y.a)}
+function kurve(D,y,m,B,z,smal){
+let ud='',S=farvelæg(D.S),n=D.P.length,væk=skjulte(S),V=S.filter(o=>!væk.includes(o)),T=kurveskala(D),L=akseTal(T),lo=T[0],hi=T.at(-1),ene=S.length===1,x0i=D.P[0].x,xsp=D.P[n-1].x-x0i;
+let værdi=o=>{let e=ende(o);return mEnhed(D,o.k[e])+(e===n-1?'':' i '+pnavn(D.P[e]))};
+if(smal||ene)for(let o of V){let e=samlet(D,o),v=værdi(o)+(e?' ('+e+')':''),N=linjer(o.n,B-(ene?0:38),15,700),t=ene?'':sti('M'+m+' '+(y+9).toFixed(1)+'h28',o.f,4,o.d?' stroke-dasharray="'+o.d+'"':''),xi=ene?m:m+38;for(let l of N){t+=txt(xi,y+14,l,15,700,SORT);y+=19}
+if(N.length===1&&width(N[0],15,700)+width(v,14)+24<=m+B-xi)t+=txt(m+B,y-5,v,14,400,GRÅ,høj);else for(let l of linjer(v,m+B-xi,14)){t+=txt(xi,y+13,l,14,400,GRÅ);y+=18}ud+=t;y+=5}
+if(væk.length&&smal){ud+=txt(m,y+13,'Grå kurver: de øvrige '+væk.length,13,400,GRÅ);y+=20}
+let gut=Math.max(...L.map(l=>width(l,13)))*1.03+10,H=smal?230:300,hb=0,E=[];
+if(!ene&&!smal){hb=Math.min(210,Math.max(...V.flatMap(o=>[width(o.n,15,700),width(værdi(o),14),width(samlet(D,o),14)]))*1.05+2);E=V.map(o=>{let e=samlet(D,o);return{o,l:[...linjer(o.n,hb,15,700).map(l=>[l,700,SORT]),...linjer(værdi(o),hb,14).map(l=>[l,400,SORT]),...(e?linjer(e,hb,14).map(l=>[l,400,GRÅ]):[])]}});H=clamp(E.reduce((a,e)=>a+e.l.length*17+9,0),300,2000)}
+let xa=m+gut+14,xb=m+B-(hb?hb+32:22),X=(j,x)=>xsp?xa+(xb-xa)*((x??D.P[j].x)-x0i)/xsp:(xa+xb)/2,M=markeringer(D),mt=0,top=y+10;
+/* Teksterne til markeringer står over kurven i så få lag som muligt */
+let ry=[];for(let q of M){let x=X(null,q.a),x2=q.b===null?x:X(null,q.b),LL=q.t?linjer(q.t,smal?120:170,13,600):[],w=LL.length?Math.max(...LL.map(l=>width(l,13,600)))*1.03:0,v=x+5+w<=m+B-(hb?hb+8:0)?x+5:Math.max(m,x2-5-w),yy=top;for(let r of ry)if(v<r.v+r.w+10&&v+w>r.v-10)yy=Math.max(yy,r.y+r.h+3);ry.push({q,x,x2,v,w,y:yy,h:LL.length*16,LL});mt=Math.max(mt,yy+LL.length*16-top)}
+let yT=top+(mt?mt+8:0)+(ene&&n<=12?10:0),base=yT+H,Y=k=>base-(k-lo)/(hi-lo)*H;
+for(let r of ry)if(r.q.b!==null)ud+=rekt(r.x,r.y,Math.max(2,r.x2-r.x),base-r.y,bland(SORT,s.bg,.92));
+T.forEach((k,i)=>{let nul=k===(s.som==='indeks'?100:0)||(i===0&&!T.includes(0)&&s.som==='tal'&&!beskåret(D));ud+=rekt(m+gut,Y(k)-(nul?.8:.5),xb+12-m-gut,nul?1.6:1,nul?SORT:STREG)+txt(m+gut-8,Y(k)+4.5,L[i],13,400,GRÅ,høj)});
+for(let r of ry){if(r.q.b===null)ud+=sti('M'+r.x.toFixed(1)+' '+r.y.toFixed(1)+'V'+base.toFixed(1),GRÅ,1.5,' stroke-dasharray="4 3"');r.LL.forEach((l,i)=>ud+=txt(r.v.toFixed(1),r.y+12+i*16,l,13,600,SORT))}
+let[tt,dy]=tidstekst(D,X,base+z*1.35,z-3,(xb-xa)/Math.max(1,n-1),m,m+B);ud+=tt;
+let prik=n<=16&&S.length<=8,tegn=o=>{let t=hint(D,o,ende(o)),d='';o.k.forEach((k,j)=>{if(k!==null)d+=(j&&o.k[j-1]!==null?'L':'M')+X(j).toFixed(1)+' '+Y(k).toFixed(1)});t+=sti(d,o.f,o.svag?2:n>60?2.5:3.5,' stroke-linejoin="round" stroke-linecap="'+(o.d?'butt':'round')+'"'+(o.d?' stroke-dasharray="'+o.d+'"':''));ud+='<g>'+t+'</g>';
+o.k.forEach((k,j)=>{if(k===null)return;let alene=(j===0||o.k[j-1]===null)&&(j===n-1||o.k[j+1]===null),vis=!o.svag&&(prik||j===ende(o))||alene;if(!vis&&n*S.length>400)return;ud+='<g>'+hint(D,o,j)+'<circle cx="'+X(j).toFixed(1)+'" cy="'+Y(k).toFixed(1)+'" r="'+(vis?o.svag?3:5.5:6)+'" fill="'+(vis?o.f:'none')+'"'+(vis?' stroke="'+s.bg+'" stroke-width="'+(o.svag?0:2)+'"':' pointer-events="all"')+'/></g>'})};
+S.filter(o=>o.svag).forEach(tegn);S.filter(o=>!o.svag).reverse().forEach(tegn);
+/* Én kurve med få punkter får tallene skrevet på */
+if(ene&&n<=12){let sl=(xb-xa)/Math.max(1,n-1),A=S[0].k,vz=passer(A.filter(k=>k!==null).map(k=>fm(k,D.d)),n>1?sl:90,z-2,700);if(vz>=11)A.forEach((k,j)=>{if(k===null)return;let a=A[j-1]??null,b=A[j+1]??null,under=a!==null&&b!==null&&a>k&&b>k&&Y(k)+24<base;ud+=txt(X(j).toFixed(1),Y(k)+(under?vz+10:-11),fm(k,D.d),vz,700,SORT,midt)})}
+if(E.length){let xl=m+B-hb,g=9;for(let e of E){e.j=ende(e.o);e.h=e.l.length*17;e.m=Y(e.o.k[e.j]);e.t=e.m-e.h/2}E.sort((a,b)=>a.m-b.m);let p=yT-8;for(let e of E){e.t=Math.max(e.t,p);p=e.t+e.h+g}p=base+10+g;for(let e of[...E].reverse()){e.t=Math.min(e.t,p-e.h-g);p=e.t}
+for(let e of E){let xs=X(e.j)+9;ud+=sti('M'+xs.toFixed(1)+' '+e.m.toFixed(1)+'L'+Math.max(xb+12,xs).toFixed(1)+' '+e.m.toFixed(1)+'L'+(xl-6).toFixed(1)+' '+(e.t+e.h/2).toFixed(1),e.o.svag?SVAG:'#a79c90');e.l.forEach(([l,f,c],i)=>ud+=txt(xl.toFixed(1),e.t+13+i*17,l,f===700?15:14,f,c))}}
+y=base+z*1.35+dy+4;if(væk.length&&!smal){y+=20;ud+=txt(m,y,'Grå kurver: de øvrige '+væk.length,13,400,GRÅ)}
+return[ud,y]}
+
+/* ---------- Søjler. Begynder altid ved 0. Et felt har ved hvert tidspunkt en eller flere stabler, og en stabel har et eller flere navne ---------- */
+const STABLER=['stabel','procent','stabelgruppe'];
+/* Hvad der faktisk tegnes, og hvorfor det kan være noget andet end det valgte */
+function søjleform(D,fo){let n=D.S.length,v=s.soejle,neg=alleTal(D.S).some(k=>k<0),r=s.retning,hv='',brd=FORM[fo].w-130,bar=k=>brd/D.P.length*.84/k;
+if(n<2)v='gruppe';if(STABLER.includes(v)&&s.som!=='tal'){v='gruppe';hv='Kun de rå tal kan stables, så søjlerne er grupperet'}else if(v==='procent'&&neg){v='stabel';hv='Negative tal kan ikke vises som andele, så søjlerne er almindeligt stablet'}
+if(r==='staa'&&v==='gruppe'&&n>1&&bar(n)<(fo==='smal'?6:7)){v='hver';hv=hv||'For mange søjler til grupper, så hvert navn har sit eget felt'}
+let T=v==='stabelgruppe'?grupper(D.S):[];if(r==='staa'&&T.length>1&&T.some(([t])=>width(t,11,400)*1.03+3>bar(T.length))){r='ligge';hv='Søjlernes navne kan ikke være under stående søjler, så de er liggende'}
+return{v,r,hv}}
+const gnavn=o=>(o.q.g||'').trim();
+function grupper(S){let M=new Map();for(let o of S){let k=gnavn(o)||'Andre';M.has(k)?M.get(k).push(o):M.set(k,[o])}return[...M]}
+function søjler(D,y,m,B,z,smal,fo){
+let ud='',S=farvelæg(D.S),P=D.P,n=P.length,{v,r}=søjleform(D,fo),pc=v==='procent',stak=STABLER.includes(v),d=pc?(s.dec==='auto'?0:+s.dec):D.d,ligge=r==='ligge';
+/* Andele regnes kun ud, når alle tal er kendt */
+if(pc)for(let j=0;j<n;j++){let sum=S.reduce((a,o)=>a+(o.k[j]||0),0),hel=S.every(o=>o.k[j]!==null);for(let o of S){(o.raa??=[...o.k])[j]=o.k[j];o.k[j]=hel&&sum>0?o.k[j]/sum*100:null}}
+let G=v==='stabelgruppe'?grupper(S):v==='stabel'||pc?[['',S]]:S.map(o=>['',[o]]),f=k=>fm(k,d)+(pc?' %':''),Σ=(Q,j,t=1)=>Q.reduce((a,o)=>a+Math.max(0,(o.k[j]||0)*t),0)*t,mangler=(Q,j)=>Q.some(o=>o.k[j]===null),netto=(Q,j)=>+(Σ(Q,j)+Σ(Q,j,-1)).toFixed(6);
+let hele=G.flatMap(([,Q])=>P.flatMap((_,j)=>[Σ(Q,j),Σ(Q,j,-1)])),T=pc?[0,25,50,75,100]:skala(Math.min(0,...hele),Math.max(0,...hele)),L=akseTal(T).map(t=>pc?t+' %':t),lo=T[0],hi=T.at(-1),spm=false,stram=()=>{lo=Math.min(0,...hele);hi=Math.max(0,...hele)||(lo?0:1)};
+let endetal=(Q,j)=>pc?'':mangler(Q,j)?(Q.length>1||Q[0].k[j]===null?'?':''):f(netto(Q,j)),tip=(o,j)=>pc&&o.k[j]!==null?'<title>'+esc(o.n+', '+pnavn(P[j])+': '+f(o.k[j])+' ('+mEnhed(D,o.raa[j])+')')+'</title>':hint(D,o,j);
+let bliver=Q=>s.vtal&&Math.max(...P.map((_,j)=>width(endetal(Q,j),12,700)))*1.04;
+/* Et stykke af en stabel. Tallet skrives kun, hvis der er plads */
+let ene=new Set(pc?[]:G.filter(([,Q])=>Q.length<2).flatMap(([,Q])=>Q)),stykke=(o,j,x,y,w,h,tal)=>{let t='';if(stak&&tal&&!ene.has(o)){let k=f(o.k[j]);if(h>=15&&width(k,12,700)*1.04+4<=w)t=txt((x+w/2).toFixed(1),y+h/2+4.3,k,12,700,påFarve(o.bf),midt);else udeladt++}return'<g>'+tip(o,j)+rekt(x,y,w,h,o.bf)+t+'</g>'};
+let staa=(R,x,y,b,H)=>{let ud='',k=R.length,navne=R.some(([t])=>t),brede=Math.max(...R.map(([,Q])=>bliver(Q)||0)),tal=s.vtal&&(pc||b/n*.84/k>=brede+1),skjulAkse=tal&&(!stak||pc),gut=skjulAkse?0:Math.max(...L.map(l=>width(l,13)))*1.03+10,xa=x+gut,sl=(b-gut)/n;if(!pc&&tal&&sl*.84/k<brede+1){tal=false}
+if(!tal&&skjulAkse){skjulAkse=false;gut=Math.max(...L.map(l=>width(l,13)))*1.03+10;xa=x+gut;sl=(b-gut)/n}
+if(skjulAkse&&!pc)stram();let sb=Math.min(sl*.84/k,stak?84:72),yT=y+(tal&&!pc?18:8),base=yT+H,Y=v=>base-(v-lo)/(hi-lo)*H,X=(j,xx)=>xx===undefined?xa+sl*(j+.5):xa+sl*.5+(xx-P[0].x)/((P[n-1].x-P[0].x)||1)*sl*(n-1),lille=sb>6?2:sb>3?1:.5;
+if(!skjulAkse)T.forEach((v,i)=>{if(v)ud+=rekt(xa,Y(v)-.5,b-gut,1,STREG);ud+=txt(xa-8,Y(v)+4.5,L[i],13,400,GRÅ,høj)});
+P.forEach((p,j)=>R.forEach(([,Q],i)=>{let cx=X(j)+(i-(k-1)/2)*sb,w=Math.max(1,sb-lille),op=0,ned=0;if(mangler(Q,j)&&(!tal||pc)&&sb>=9&&!Q.some(o=>o.k[j])){ud+='<g>'+tip(Q.find(o=>o.k[j]===null),j)+txt(cx.toFixed(1),Y(0)-5,'?',12,400,GRÅ,midt)+'</g>';spm=true}
+for(let o of Q){let v=o.k[j];if(v===null||v===0)continue;let fra=v>0?op:ned,til=fra+v;v>0?op=til:ned=til;let a=Math.min(Y(fra),Y(til)),h=Math.abs(Y(fra)-Y(til));ud+=stykke(o,j,cx-w/2,a+(fra>0&&h>3?0:0),w,Math.max(.6,h-(stak&&h>3?1:0)),s.vtal)}
+if(tal&&!pc){let t=endetal(Q,j),neg=op===0&&ned<0;if(t==='?')spm=true;if(t)ud+=txt(cx.toFixed(1),neg?Y(ned)+14:Y(op)-5,t,12,700,SORT,midt)}}));
+let ned=lo<0&&tal?14:0;ud+=rekt(xa,Y(0)-.8,b-gut,1.6,SORT);if(navne){ned+=16;P.forEach((_,j)=>R.forEach(([t],i)=>ud+=txt((X(j)+(i-(k-1)/2)*sb).toFixed(1),base+ned-2,t,11,400,GRÅ,midt)))}
+let[tt,dy]=tidstekst(D,X,base+ned+z*1.35,z-3,sl,x,x+b);return[ud+tt,base+ned+z*1.35+dy]};
+/* Liggende: tidspunkterne under hinanden med plads til lange navne */
+let ligg=(R,x,y,b)=>{let ud='',k=R.length,navne=R.some(([t])=>t),pz=smal?13:14,hh=stak?smal?22:26:k>1?smal?17:19:smal?20:24,åb=Math.min(b*.32,Math.max(...P.map(p=>width(pnavn(p),pz,700)))*1.03+12),nb=navne?Math.min(b*.24,Math.max(...R.map(([t])=>width(t,12)))*1.03+8):0,brede=Math.max(...R.map(([,Q])=>bliver(Q)||0)),tb=brede?brede+8:6,akse=!s.vtal||pc;if(!akse)stram();let ln=lo<0?tb:0,xa=x+åb+nb+ln,w=b-åb-nb-ln-tb,X=v=>xa+(v-lo)/(hi-lo)*w,y0=y+4;y+=8;let g='';
+P.forEach((p,j)=>{let N=linjer(pnavn(p),åb-8,pz,700),h=Math.max(k*hh,N.length*pz*1.2);N.forEach((l,i)=>g+=txt(x,y+h/2+pz*.36+(i-(N.length-1)/2)*pz*1.2,l,pz,700,SORT));let yy=y+(h-k*hh)/2;
+R.forEach(([t,Q])=>{if(navne)linjer(t,nb-6,12).slice(0,1).forEach(l=>g+=txt(x+åb,yy+hh/2+3.5,l,12,400,GRÅ));let op=0,ned=0,bh=hh-2;for(let o of Q){let v=o.k[j];if(v===null||v===0)continue;let fra=v>0?op:ned,til=fra+v;v>0?op=til:ned=til;let a=Math.min(X(fra),X(til)),q=Math.abs(X(fra)-X(til));g+=stykke(o,j,a,yy,Math.max(.6,q-(stak&&q>3?1:0)),bh,s.vtal)}
+let e=pc&&mangler(Q,j)?'?':endetal(Q,j);if(s.vtal&&e||e==='?'){if(e==='?')spm=true;let neg=op===0&&ned<0;g+=txt((neg?X(ned)-5:X(op)+5).toFixed(1),yy+bh/2+4.3,e,12,700,SORT,neg?høj:'')}yy+=hh});y+=h+(k>1||navne?13:8)});
+y-=4;if(akse){T.forEach((v,i)=>ud+=rekt(X(v)-.5,y0,1,y-y0,STREG)+(i%(smal&&T.length>4?2:1)?'':txt((i===T.length-1&&X(v)+width(L[i],12)/2>x+b?x+b:X(v)).toFixed(1),y+15,L[i],12,400,GRÅ,i===T.length-1&&X(v)+width(L[i],12)/2>x+b?høj:midt)))}ud+=g+rekt(X(0)-.8,y0,1.6,y-y0,SORT);return[ud,y+(akse?16:0)]};
+let felt=(R,x,y,b,H)=>ligge?ligg(R,x,y,b):staa(R,x,y,b,H);udeladt=0;
+let navn=(o,x,y,b)=>{let t='',e=samlet(D,o),j=ende(o);for(let l of linjer(o.n,b,15,700)){t+=txt(x,y+14,l,15,700,SORT);y+=19}let v=mEnhed(D,o.k[j])+' i '+pnavn(P[j])+(e?' ('+e+')':'');for(let l of linjer(v,b,13)){t+=txt(x,y+12,l,13,400,GRÅ);y+=17}return[t,y]};
+if(v!=='hver'){if(S.length>1){let x=m;y+=2;for(let o of S){let l=linjer(o.n,B-20,14,600),w=20+Math.max(...l.map(l=>width(l,14,600)))*1.03;if(x>m&&x+w>m+B){x=m;y+=22}l.forEach((l,i)=>{if(i)y+=18;ud+=txt(x+20,y+12,l,14,600,SORT)});ud+=rekt(x,y,13,13,o.bf);x+=w+18}y+=24}else{let[t,y2]=navn(S[0],m,y,B);ud+=t;y=y2+6}
+let[t,y2]=felt(G,m,y,B,smal?220:280);ud+=t;y=y2+4}
+else{let kol=smal?1:2,gab=34,b=(B-gab*(kol-1))/kol,mx=y;for(let i=0;i<S.length;i+=kol){let R=S.slice(i,i+kol),N=R.map((o,j)=>navn(o,m+j*(b+gab),y,b)),yn=Math.max(...N.map(n=>n[1]));mx=0;R.forEach((o,j)=>{let[t,y2]=felt([['',[o]]],m+j*(b+gab),yn+4,b,smal?130:140);ud+=N[j][0]+t;mx=Math.max(mx,y2)});y=mx+26}y=mx+4}
+if(spm){y+=16;ud+=txt(m,y,'? betyder, at mindst ét tal ikke er oplyst',12,400,GRÅ)}
+return[ud,y]}
+let udeladt=0;
+
+/* ---------- Tabel. Er der ikke plads til det hele, ryger de midterste kolonner og derefter minikurverne. Første og sidste tidspunkt bliver altid ---------- */
+const MAXR=40;
+function udvalg(n,k){if(k>=n)return[...Array(n).keys()];if(k<2)return[n-1];return[...new Set([...Array(k).keys()].map(i=>Math.round(i*(n-1)/(k-1))))]}
+const ændringer=()=>s.aendring!=='ingen'&&(s.som==='tal'||s.som==='indeks');
+function sorteret(D){let S=[...D.S],e=D.P.length-1,tal=o=>s.sort==='sidst'?o.k[e]:o.k[0]===null||o.k[e]===null?null:s.aendring==='antal'||pp()?o.k[e]-o.k[0]:o.k[0]>0?o.k[e]/o.k[0]:null;
+if(s.sort==='navn')S.sort((a,b)=>a.n.localeCompare(b.n,'da'));else if(s.sort!=='data')S.sort((a,b)=>{let x=tal(a),y=tal(b);return x===null?y===null?0:1:y===null?-1:y-x});return S}
+/* Findes der plads til tidspunkterne som rækker? Ellers vendes tabellen, så ingen navne forsvinder */
+function tidsbredder(D,B,tz){let R=D.P.slice(-MAXR),c0=Math.max(...R.map(p=>width(pnavn(p),tz,600)))*1.03+14,W=D.S.map(o=>Math.max(...o.k.slice(-MAXR).map(k=>k===null?10:width(fm(k,D.d),tz)),...o.n.split(' ').map(l=>width(l,tz-2,700)))*1.05+14);return c0+W.reduce((a,b)=>a+b,0)<=B?{R,c0,W}:null}
+function tabel(D,y,m,B,z,smal){
+let ud='',tz=smal?14:15,hz=tz-2,S=farvelæg(D.S)&&sorteret(D),n=D.P.length,mangler=false,celle=k=>{if(k===null){mangler=true;return'–'}return fm(k,D.d)},rh=smal?33:35,T=s.ret==='tid'&&tidsbredder(D,B,tz);
+let linje=(c=STREG,h=1)=>rekt(m,y-h/2,B,h,c),frem=o=>o.q.stor?bland(o.f,s.bg,.82):'';
+/* Overskrifter kan fylde flere linjer og står på bunden */
+let hoved=K=>{let h=Math.max(...K.map(k=>k.l.length));y+=6;for(let k of K)k.l.forEach((l,i)=>l&&(ud+=txt(k.x.toFixed(1),y+hz+(h-k.l.length+i)*hz*1.25,l,hz,k.fed||400,k.fed?SORT:GRÅ,k.v?'':høj)));y+=h*hz*1.25+7;ud+=linje(SORT,1.6)};
+if(T){let ex=(B-T.c0-T.W.reduce((a,b)=>a+b,0))/T.W.length,x=m+T.c0,XX=T.W.map(w=>x+=w+ex);hoved([{l:[s.per.length&&D.erTid?'Tid':''],x:m+4,v:1},...D.S.map((o,i)=>({l:linjer(o.n,T.W[i]+ex-10,hz,700),x:XX[i]-4,fed:700}))]);
+let y0=y;D.S.forEach((o,i)=>{if(o.q.stor)ud+=rekt(XX[i]-T.W[i]-ex+4,y0+1,T.W[i]+ex-4,T.R.length*rh-1,frem(o))});
+[...T.R].reverse().forEach(p=>{let j=D.P.indexOf(p),by=y+rh*.5+tz*.36;ud+=txt(m+4,by,pnavn(p),tz,600,SORT);D.S.forEach((o,i)=>ud+=txt((XX[i]-4).toFixed(1),by,celle(o.k[j]),tz,o.q.stor?700:400,SORT,høj));y+=rh;ud+=linje()})}
+else{let æ=ændringer()&&n>1,Æ=o=>skift(D,o.k[0],o.k[n-1],s.aendring)||'–',æb=æ?Math.max(width('Ændring',hz),...S.map(o=>width(Æ(o).replace(' pct.point',''),tz,700)))*1.04+14:0,nat=Math.max(...S.map(o=>width(o.n,tz,600)))*1.05+12;
+let mål=J=>J.map(j=>Math.max(...D.P[j].l.map(l=>width(l,hz)),...S.map(o=>width(o.k[j]===null?'–':fm(o.k[j],D.d),tz,j===n-1?700:400)))*1.04+16),K,W,nb,mi,ok=false;
+for(let mini of s.mini&&n>2?[76,0]:[0]){for(let k=s.kol==='alle'?Math.min(n,14):Math.min(n,+s.kol);k>=1;k--){K=udvalg(n,k);W=mål(K);mi=mini;nb=B-W.reduce((a,b)=>a+b,0)-æb-mi;if(nb>=Math.min(nat,B*(smal?.3:.26))){ok=true;break}if(k<=2&&mini)break}if(ok)break}
+let br=Math.min(nb,Math.max(nat,B*.24)),ex=(nb-br)/(K.length+(æ?1:0)),x=m+br,XX=W.map(w=>x+=w+ex),xm=x,xæ=m+B;
+hoved([{l:[''],x:m,v:1},...K.map((j,i)=>({l:D.P[j].l,x:XX[i]-4})),...(mi?[{l:['Udvikling'],x:xm+mi-4}]:[]),...(æ?[{l:pp()?['Ændring','pct.point']:['Ændring'],x:xæ-4}]:[])]);
+for(let o of S){let N=linjer(o.n,br-8,tz,600),h=Math.max(rh,N.length*tz*1.22+14),c=y+h/2,by=c+tz*.36;if(o.q.stor)ud+=rekt(m,y+1,B,h-1.5,frem(o));N.forEach((l,i)=>ud+=txt(m+4,by+(i-(N.length-1)/2)*tz*1.22,l,tz,600,SORT));K.forEach((j,i)=>ud+=txt((XX[i]-4).toFixed(1),by,celle(o.k[j]),tz,j===n-1?700:400,SORT,høj));
+if(mi){let A=o.k.filter(k=>k!==null),a=Math.min(...A),b=Math.max(...A),x0=xm+16,w=mi-24,px=j=>x0+w*(D.P[j].x-D.P[0].x)/((D.P[n-1].x-D.P[0].x)||1),py=k=>c+9-(b>a?(k-a)/(b-a):.5)*18,d='';o.k.forEach((k,j)=>{if(k!==null)d+=(j&&o.k[j-1]!==null?'L':'M')+px(j).toFixed(1)+' '+py(k).toFixed(1)});let e=ende(o),f=o.svag?'#9a8f83':o.f;ud+=sti(d,f,2,' stroke-linejoin="round"')+'<circle cx="'+px(e).toFixed(1)+'" cy="'+py(o.k[e]).toFixed(1)+'" r="3" fill="'+f+'"/>'}
+if(æ)ud+=txt(xæ-4,by,Æ(o).replace(' pct.point',''),tz,700,SORT,høj);y+=h;ud+=linje()}}
+let noter=[mangler?'– betyder, at tallet ikke er oplyst':'',mi_note()].filter(Boolean).join('. ');function mi_note(){return T&&D.P.length>MAXR?'Tabellen viser de seneste '+MAXR+' tidspunkter':''}
+if(noter){y+=18;ud+=txt(m,y,noter,12,400,GRÅ)}return[ud,y]}
+
+/* ---------- Samling af grafikken. del: graf, tabel eller begge. fan: overskriften står over fanerne ---------- */
+/* Overskriften kan være fælles for fanerne, egen eller begge dele. fan: fanen står inde i den samlede grafik */
+const titel=()=>(s.mode==='egen'?s.title:pr.ptitle).trim()||'Graf og tabel';
+function hovedet(fo,hvad){let{w,z,lh,tz}=FORM[fo],m=41,B=w-2*m,ud='',egen=s.mode==='egen',y=hvad==='fan'?egen?12:4:m-tz*.55,sm=fo==='smal',
+tekst=(t,l,stor)=>{let zz=stor?tz:z+2;if(t.trim())for(let a of linjer(t,B,zz,700)){y+=zz*1.22;ud+=txt(m,y,a,zz,700,SORT)}if(l.trim()){y+=4;for(let a of linjer(l,B,z-1)){y+=lh*.98;ud+=txt(m,y,a,z-1,400,'#363330')}}return(t+l).trim()};
+if(hvad!=='fan'||egen){let n=tekst(egen?s.title:pr.ptitle,egen?s.legend:pr.plegend,true);if(n)y+=sm?18:22;else y=hvad==='fan'?14:m-10;ud+=rekt(m,y,B,5,ORANGE);y+=5}
+if(hvad!=='top'&&s.mode==='begge'&&flere()&&(s.title+s.legend).trim()){if(hvad!=='fan')y+=8;tekst(s.title,s.legend,false)}
+return[ud,y]}
+/* Linjen over tallene siger altid, hvad der er regnet om, og om aksen er skåret */
+function måltekst(D,del){let b=D.P.length?pnavn(D.P[D.bi]):'',r={tal:'',indeks:'Indeks, '+b+' = 100',siden:'Ændring i procent siden '+b,forrige:'Ændring i procent fra tidspunktet før'}[s.som];return[s.maal.replace(/\s+/g,' ').trim(),r,del!=='tabel'&&beskåret(D)?'Aksen begynder ikke ved 0':''].filter(Boolean).map((t,i,A)=>i<A.length-1?t.replace(/\.$/,'')+'.':t).join(' ')}
+const svg=(w,h,ud,navn,smal)=>'<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 '+w+' '+h+'" style="display:block;width:100%;'+(smal?'max-width:448px;':'')+'height:auto" font-family="'+FONT+'"'+(navn?' role="img" aria-label="'+esc(navn)+'"':' aria-hidden="true"')+'><rect width="100%" height="100%" fill="'+s.bg+'"/>'+ud+'</svg>';
+function tegn(fo=form(),fan=false){let del=enkelt();
+let{w,z,lh,kz}=FORM[fo],m=41,B=w-2*m,smal=fo==='smal',D=data(),[ud,y]=hovedet(fo,fan?'fan':'alt');y+=smal?12:14;
+if(!D.S.length){y+=60;ud+=txt(w/2,y,'Indsæt tal, så tegner grafikken sig selv',smal?15:z,400,GRÅ,midt);y+=50}
+else{let mt=måltekst(D,del);if(mt){for(let l of linjer(mt,B,z-3)){y+=lh*.8;ud+=txt(m,y,l,z-3,400,GRÅ)}y+=14}else y+=6;
+if(del!=='tabel'){let[t,y2]=s.graf!=='soejler'?kurve(D,y,m,B,z,smal):søjler(D,y,m,B,z,smal,fo);ud+=t;y=y2}
+if(del==='begge')y+=26;if(del!=='graf'){let[t,y2]=tabel(D,y,m,B,z,smal);ud+=t;y=y2}}
+if(s.bem.trim()){y+=30;linjer(s.bem,B,13).forEach((l,i)=>{if(i)y+=18;ud+=txt(m,y,l,13,400,GRÅ)})}
+let ki=s.kilde.trim(),kr=s.kredit.trim();if(ki||kr){y+=kz*2.8;if(ki&&kr&&width(ki,kz)+width(kr,kz)+24>B){for(let l of linjer(ki,B,kz)){ud+=txt(m,y,l,kz,400,GRÅ);y+=kz*1.4}ud+=txt(m,y,kr,kz,400,GRÅ)}else{if(ki)ud+=txt(m,y,ki,kz,400,GRÅ);if(kr)ud+=txt(w-m,y,kr,kz,400,GRÅ,høj)}y+=24}else y+=30;
+let h=Math.ceil(y);return{w,h,t:svg(w,h,ud,alt(D,del),smal)}}
+/* Til skærmlæsere: hvert navns første og sidste tal */
+function alt(D,del){let n=D.P.length;return[titel(),s.mode==='egen'?s.legend.trim():pr.plegend.trim(),s.mode==='begge'&&flere()?s.title.trim():'',s.mode==='begge'&&flere()?s.legend.trim():'',måltekst(D,del),...D.S.map(o=>{let a=o.k.findIndex(k=>k!==null),b=ende(o),f=j=>mEnhed(D,o.k[j])+' i '+pnavn(D.P[j]);return o.n+': '+(a===b?f(b):'fra '+f(a)+' til '+f(b))}),s.bem.trim(),s.kilde.trim()].filter(Boolean).map(t=>/[.!?]$/.test(t)?t:t+'.').join(' ')}
+const enkelt=()=>s.graf==='tabel'?'tabel':s.under?'begge':'graf';
+
+/* ---------- Bred og smal udgave i samme kode. Den smalle vises under 600 pixel. Fjerner CMS'et <style>, vises den brede ---------- */
+const SKIFT='@container (max-width:599px){.gt-bred{display:none!important}.gt-smal{display:block!important}}',toUd=(g,l)=>g.replace('<svg','<svg class="gt-bred"')+l.replace('max-width:448px;','').replace('display:block','display:none').replace('<svg','<svg class="gt-smal"');
+const kant=fo=>41/FORM[fo].w,FANE={z:15,gab:22,rk:39,top:12};
+const topsvg=fo=>{let[ud,y]=hovedet(fo,'top'),w=FORM[fo].w,h=Math.ceil(y+2);return{w,h,t:svg(w,h,ud,[pr.ptitle,pr.plegend].map(t=>t.trim()).filter(Boolean).join('. ')||titel(),false)}};
+/* Faner uden scripts: skjulte radiofelter og :checked. Mærket er regnet ud fra indholdet, så to grafikker i samme artikel ikke deler ID */
+function samletGrafik(L=udgiv(),iIframe=false){let smal=form()==='smal',F=fn=>smal?fn('smal').t.replace('max-width:448px;',''):toUd(fn('bred').t,fn('smal').t),st=først(L),T=s.mode==='egen'?'':F(topsvg),P=L.map(t=>med(t,()=>F(fo=>tegn(fo,true)))),h=5381;for(let c of T+P+L.map(t=>t.name)+L.indexOf(st))h=(h*33^c.charCodeAt(0))>>>0;
+let R='gt-'+h.toString(36),id=i=>R+'-'+(i+1),pc=fo=>(kant(fo)*100).toFixed(2)+'%',c='.'+R,ti=med(st,titel),alle=fn=>L.map((t,i)=>fn(i,t)).join('');
+let css=SKIFT+c+'{position:relative;width:100%;container-type:inline-size;background:'+s.bg+(smal?';max-width:448px':'')+'}'+c+'>input{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}'
++c+' .gt-faner{display:flex;flex-wrap:wrap;gap:0 '+FANE.gab+'px;margin:0 '+pc(smal?'smal':'bred')+';padding-top:'+(T?0:FANE.top)+'px;border-bottom:1px solid #d3cbbd}'+c+' .gt-faner label{box-sizing:border-box;flex:none;max-width:100%;height:'+(FANE.rk+1)+'px;margin:0 0 -1px;padding:9px 0 8px;border-bottom:3px solid transparent;font:400 '+FANE.z+'px/20px '+FONT+';color:'+GRÅ+';cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+/* Pladsen til fed skrift er afsat på forhånd, så fanerne ikke rykker sig ved skift */
++c+' .gt-faner label::after{content:attr(data-navn);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:700}'+c+' .gt-faner label:hover{color:'+SORT+'}'+c+' section{display:none}'
++alle(i=>'#'+id(i)+':checked~div>.gt-p'+(i+1)+'{display:block}#'+id(i)+':checked~div label[for='+id(i)+']{color:'+SORT+';font-weight:700;border-bottom-color:'+ORANGE+'}#'+id(i)+':focus-visible~div label[for='+id(i)+']{outline:2px solid '+ORANGE+';outline-offset:-2px}')
++(smal?'':'@container (max-width:599px){'+c+' .gt-faner{margin-left:'+pc('smal')+';margin-right:'+pc('smal')+'}}');
+return'<div class="'+R+'" role="group" aria-label="'+esc(ti)+'"><style>'+css+'</style>'+alle((i,t)=>'<input type="radio" name="'+R+'" id="'+id(i)+'"'+(t===st?' checked':'')+'>')+'<div>'+T+'<div class="gt-faner">'+alle((i,t)=>'<label for="'+id(i)+'" data-navn="'+esc(t.name)+'">'+esc(t.name)+'</label>')+'</div>'+alle((i,t)=>'<section class="gt-p'+(i+1)+'" aria-label="'+esc(t.name)+'">'+P[i]+'</section>')+'</div></div>'}
+/* Er der kun én fane at udgive, er der ingen fanelinje */
+function skærm(){let L=udgiv();if(L.length>1)return samletGrafik(L);return med(L[0]||nu,()=>{let g=tegn().t;return form()==='smal'?g:'<div style="width:100%;container-type:inline-size"><style>'+SKIFT+'</style>'+toUd(g,tegn('smal').t)+'</div>'})}
+const side=(g,m='')=>'<!doctype html><html lang="da"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(med(først(udgiv())||nu,titel))+'</title><body style="margin:0;background:'+s.bg+'">'+(m?'<main style="'+m+'">'+g+'</main>':g);
+/* Iframe uden scripts. Højden er padding i procent af bredden, og clamp() vælger mellem den brede og den smalle udgaves højde.
+   Fanelinjen er i pixel. Hver gang fanerne brydes over en linje mere, lægges der en linje til */
+function iframe(){let L=udgiv(),fa=L.length>1,egen=s.mode==='egen',p=g=>g.h/g.w*100,h=fo=>(fa?(egen?0:p(topsvg(fo)))+Math.max(...L.map(t=>med(t,()=>p(tegn(fo,true))))):med(L[0],()=>p(tegn(fo)))).toFixed(2)+'%',sm=form()==='smal',ekstra='';
+if(fa){let W=L.map(t=>width(t.name,FANE.z,700)*1.02+1),antal=w=>{let plads=w*(1-2*kant(sm||w<600?'smal':'bred')),x=0,n=1;for(let b of W){b=Math.min(b,plads);if(x&&x+FANE.gab+b>plads){n++;x=b}else x+=(x?FANE.gab:0)+b}return n},n=1;ekstra=' + '+((egen?FANE.top:0)+FANE.rk+3)+'px';for(let w=2000;w>=240;w--)while(antal(w)>n){n++;ekstra+=' + clamp(0px,('+(w+1)+'px - 100%)*9999,'+FANE.rk+'px)'}}
+let pad=sm?'calc('+h('smal')+ekstra+')':'calc(clamp(0px,(100% - 599.5px)*9999,'+h('bred')+') + clamp(0px,(599.5px - 100%)*9999,'+h('smal')+')'+ekstra+')';
+return'<div style="width:100%'+(sm?';max-width:448px':'')+'"><div style="position:relative;width:100%;height:0;padding-top:'+pad+'"><iframe title="'+esc(med(først(L),titel))+'" sandbox="" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" srcdoc="'+esc(side(skærm()))+'"></iframe></div></div>'}
+const kode=i=>[iframe,skærm,()=>tegn().t][i]();
+
+/* ---------- Indlæsning fra regneark ---------- */
+function celler(t){t=t.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');let sep=t.includes('\t')?'\t':t.includes(';')?';':t.includes(',')&&!/\d,\d+(\s|$)/m.test(t.replace(/[^,\n]*,/,''))||/^[^\n]*,[^\n]*,/.test(t)?',':t.includes(',')?',':'\t',R=[[]],c='',q=false;
+for(let i=0;i<t.length;i++){let a=t[i];if(q){if(a==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=a}else if(a==='"'&&!c.trim()){q=true;c=''}else if(a===sep){R.at(-1).push(c.trim());c=''}else if(a==='\n'){R.at(-1).push(c.trim());c='';R.push([])}else c+=a}R.at(-1).push(c.trim());return R}
+function læs(t,ret='auto',dec='auto'){let fejl=[],info=[],R=celler(t);
+/* Titler og noter fra fx Statistikbanken har kun én celle og springes over */
+R=R.filter(r=>{let f=r.filter(Boolean);return f.length>1||f.length===1&&r[0]&&tid(r[0])});if(R.length<2)return{fejl:['Der skal være mindst to rækker og to kolonner.'],info};
+let b=Math.max(...R.map(r=>r.length));R=R.map(r=>[...r,...Array(b-r.length).fill('')]);while(b>2&&R.every(r=>!r[b-1])){b--;R=R.map(r=>r.slice(0,b))}
+let tæl=A=>A.filter(c=>c&&tid(c)).length,kp=tæl(R.slice(1).map(r=>r[0])),rp=tæl(R[0]);
+if(ret==='rk'||ret==='auto'&&rp>kp&&!tid(R[0][0])){/* Kolonnerne før det første tidspunkt er navne. Gentagne navne er tomme i Statistikbankens udtræk */
+let j=Math.max(1,R[0].findIndex((c,i)=>i&&tid(c))),før=[];for(let r of R.slice(1))for(let i=0;i<j;i++){if(!r[i]&&i<j-1)r[i]=før[i]||'';før[i]=r[i]}let brug=[...Array(j).keys()].filter(i=>j===1||new Set(R.slice(1).map(r=>r[i])).size>1);if(!brug.length)brug=[j-1];
+R=R.map((r,n)=>[n?brug.map(i=>r[i]).filter(Boolean).join(', '):'',...r.slice(j)]);R=R[0].map((_,i)=>R.map(r=>r[i]))}
+let H=tid(R[0][0])?R[0].map((_,i)=>i?'Serie '+i:''):R.shift(),tal=R.flatMap(r=>r.slice(1)).filter(Boolean);
+if(dec==='auto'){let p=tal.some(c=>/^-?\d+\.(\d{1,2}|\d{4,})$/.test(c)||/,\d{3}(\.|,)/.test(c)),k=tal.some(c=>/\d,\d{1,2}$|\d,\d{4,}$/.test(c)||/\.\d{3}(,|\.)/.test(c));if(p&&k)return{fejl:['Tallene bruger både komma og punktum som decimaltegn. Vælg selv decimaltegn.'],info};dec=p?'.':',';if(p)info.push('Punktum er læst som decimaltegn');else if(tal.some(c=>/^-?\d{1,3}\.\d{3}$/.test(c)))info.push('Punktum er læst som tusindtal, så 1.204 er tusind to hundrede og fire')}
+let sy=H.map((h,i)=>i).filter(i=>i&&(H[i]||R.some(r=>r[i]))),per=[],S=sy.map(i=>serie((H[i]||'Kolonne '+i).slice(0,60)));
+for(let r of R){if(!r[0]){if(r.some(Boolean))fejl.push('En række mangler tidspunkt: '+r.filter(Boolean).slice(0,3).join(', '));continue}per.push(r[0].slice(0,40));sy.forEach((i,j)=>{let k=læsTal(r[i],dec);if(k===undefined){fejl.push('"'+r[i].slice(0,30)+'" ved '+r[0]+' kan ikke læses som et tal.');k=null}S[j].k.push(k)})}
+let O=per.map(tid),X=O.map((o,i)=>o?'x'+o.x+o.art:per[i].toLowerCase()),dob=per.find((p,i)=>X.indexOf(X[i])!==i);if(dob)fejl.push('"'+dob+'" står der mere end én gang.');
+if(!S.length||!S.some(q=>q.k.some(k=>k!==null)))fejl.push('Der er ingen tal.');if(S.length>MAXS)fejl.push('Der er '+S.length+' navne. Der er plads til '+MAXS+'.');if(per.length>MAXP)fejl.push('Der er '+per.length+' tidspunkter. Der er plads til '+MAXP+'.');
+let ikke=per.filter((p,i)=>!O[i]);if(ikke.length)info.push(ikke.length===per.length?'Første kolonne er læst som tekst, så der er lige langt mellem punkterne':'"'+ikke[0]+'" er ikke læst som et tidspunkt, så der er lige langt mellem punkterne');
+let m=S.reduce((a,q)=>a+q.k.filter(k=>k===null).length,0);if(m)info.push(m+' tomme felter er ikke oplyst');return{per,S,fejl,info}}
+const somTekst=()=>s.serier.some(q=>q.k.some(k=>k!==null))?[['',...s.serier.map(q=>q.n)],...s.per.map((p,i)=>[p,...s.serier.map(q=>feltTal(q.k[i]))])].map(r=>r.join('\t')).join('\n'):'';
+function visInd(){let t=$('indtekst').value;if(!t.trim()){$('indinfo').textContent='';$('indok').disabled=true;return null}let r=læs(t,$('indret').value,$('inddec').value);$('indok').disabled=r.fejl.length>0;$('indinfo').className=r.fejl.length?'fejl':'';
+$('indinfo').textContent=r.fejl.length?r.fejl.slice(0,4).join(' ')+(r.fejl.length>4?' Og '+(r.fejl.length-4)+' fejl mere.':''):[r.S.length+(r.S.length===1?' navn: ':' navne: ')+r.S.slice(0,4).map(q=>q.n).join(', ')+(r.S.length>4?' …':''),r.per.length+' tidspunkter: '+r.per[0]+' til '+r.per.at(-1),...r.info].join('. ')+'.';return r}
+function åbnInd(t){$('indtekst').value=t;$('indret').value=$('inddec').value='auto';$('inddialog').showModal();visInd()}
+$('ind').onclick=()=>åbnInd('');$('indtekst').oninput=$('indret').onchange=$('inddec').onchange=visInd;$('indluk').onclick=()=>$('inddialog').close();
+/* Farver og fremhævning følger navnet, når tallene opdateres */
+$('indok').onclick=()=>{let r=visInd();if(!r||r.fejl.length)return;commit();for(let q of r.S){let g=s.serier.find(o=>o.n.trim()===q.n.trim());if(g){q.f=g.f;q.g=g.g;q.stor=g.stor}}s.per=r.per;s.serier=r.S;$('inddialog').close();besked();sync();commit()};
+$('csv').onclick=()=>$('csvfil').click();$('csvfil').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;let b=await f.arrayBuffer(),t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{t=new TextDecoder('windows-1252').decode(b)}åbnInd(t)};
+
+/* ---------- Det lille regneark. Store tabeller rettes som tekst, så siden ikke bliver tung ---------- */
+function ark(){let n=s.per.length,k=s.serier.length;if(n*k>1500){$('ark').innerHTML='<p>'+k+' navne og '+n+' tidspunkter. Så store tabeller rettes som tekst.</p><button id="ret">Ret tallene som tekst</button>';$('ret').onclick=()=>åbnInd(somTekst());return}
+$('ark').innerHTML='<table><thead><tr><th><input value="Tidspunkt" disabled aria-label="Hjørne"></th>'+s.serier.map((q,j)=>'<th><input data-r="-1" data-k="'+j+'" maxlength="60" value="'+esc(q.n)+'" placeholder="Navn" aria-label="Navn på kolonne '+(j+1)+'"></th>').join('')+'<th class="xr"></th></tr></thead><tbody>'
++s.per.map((p,i)=>'<tr><th><input data-r="'+i+'" data-k="-1" maxlength="40" value="'+esc(p)+'" placeholder="Fx 2025" aria-label="Tidspunkt '+(i+1)+'"></th>'+s.serier.map((q,j)=>'<td><input data-r="'+i+'" data-k="'+j+'" inputmode="decimal" value="'+esc(feltTal(q.k[i]))+'" aria-label="'+esc((q.n||'Kolonne '+(j+1))+', '+(p||'række '+(i+1)))+'"></td>').join('')+'<td class="xr"><button class="x" data-xr="'+i+'" title="Fjern rækken" aria-label="Fjern rækken '+esc(p)+'">✕</button></td></tr>').join('')
++'<tr><td class="xr"></td>'+s.serier.map((q,j)=>'<td class="xr" style="text-align:center"><button class="x" data-xk="'+j+'" title="Fjern kolonnen" aria-label="Fjern kolonnen '+esc(q.n)+'">✕</button></td>').join('')+'</tr></tbody></table>'}
+const felt=(r,k)=>$('ark').querySelector('input[data-r="'+r+'"][data-k="'+k+'"]');
+function sætFelt(r,k,v){if(r<0&&k>=0)s.serier[k].n=v.slice(0,60);else if(k<0&&r>=0)s.per[r]=v.slice(0,40);else if(r>=0){let t=læsTal(v);s.serier[k].k[r]=t??null;return t!==undefined}return true}
+$('ark').addEventListener('input',e=>{let{r,k}=e.target.dataset;if(r===undefined)return;e.target.setAttribute('aria-invalid',!sætFelt(+r,+k,e.target.value));if(+r<0)serieliste();show();commitSnart()});
+$('ark').addEventListener('change',e=>{if(e.target.getAttribute('aria-invalid')==='true')besked('"'+e.target.value+'" kan ikke læses som et tal og er ikke med i grafikken. Skriv fx 1.204 eller 12,5.');else besked()});
+$('ark').addEventListener('keydown',e=>{let{r,k}=e.target.dataset;if(r===undefined)return;let d={Enter:1,ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();let n=felt(+r+d,+k);if(n){n.focus();n.select()}});
+/* Flere celler på én gang: er arket tomt, læses de med overskrifter. Ellers lægges de ind fra den celle, man står i */
+$('ark').addEventListener('paste',e=>{let t=e.clipboardData.getData('text/plain').replace(/[\r\n]+$/,''),{r,k}=e.target.dataset;if(r===undefined||!/[\t\n]/.test(t))return;e.preventDefault();if(!somTekst()||+r<0&&+k<=0)return åbnInd(t);commit();let R=t.split(/\r?\n/).map(l=>l.split('\t')),dårlig=0;
+R.forEach((l,i)=>l.forEach((c,j)=>{let a=+r+i,b=+k+j;while(a>=s.per.length&&s.per.length<MAXP)rk();while(b>=s.serier.length&&s.serier.length<MAXS)kl();if(a<s.per.length&&b<s.serier.length&&!sætFelt(a,b,c.trim()))dårlig++}));besked(dårlig?dårlig+' felter kunne ikke læses som tal og er tomme.':'');sync();commit()});
+const rk=()=>{s.per.push('');s.serier.forEach(q=>q.k.push(null))},kl=()=>s.serier.push(serie('',s.per.map(()=>null)));
+$('nyr').onclick=()=>{if(s.per.length>=MAXP)return besked('Der er plads til '+MAXP+' tidspunkter.');rk();sync();commit();felt(s.per.length-1,-1)?.focus()};$('nyk').onclick=()=>{if(s.serier.length>=MAXS)return besked('Der er plads til '+MAXS+' navne.');kl();sync();commit();felt(-1,s.serier.length-1)?.focus()};
+$('ark').addEventListener('click',e=>{let b=e.target.closest('button.x');if(!b)return;if(b.dataset.xr!==undefined){let i=+b.dataset.xr;s.per.splice(i,1);s.serier.forEach(q=>q.k.splice(i,1));if(!s.per.length)rk()}else{s.serier.splice(+b.dataset.xk,1);if(!s.serier.length)kl()}sync();commit()});
+
+/* ---------- Navne, farver og markeringer ---------- */
+function serieliste(){let F=new Map(farvelæg(data().S).map(o=>[o.i,o.f]));$('serier').innerHTML=s.serier.map((q,i)=>'<div class="serie"><input data-n="'+i+'" maxlength="60" value="'+esc(q.n)+'" placeholder="Navn" aria-label="Navn '+(i+1)+'"><input type="color" data-f="'+i+'" value="'+(q.f||F.get(i)||'#cbbfb0')+'" aria-label="Farve på '+esc(q.n)+'"><button data-stor="'+i+'" aria-pressed="'+q.stor+'" title="Fremhæv" aria-label="Fremhæv '+esc(q.n)+'">'+(q.stor?'★':'☆')+'</button>'+(s.graf==='soejler'&&s.soejle==='stabelgruppe'?'<input class="sg" data-g="'+i+'" maxlength="20" value="'+esc(q.g)+'" placeholder="Søjle, fx Mænd" aria-label="Søjle for '+esc(q.n)+'">':'')+'</div>').join('')+(s.serier.some(q=>q.f)?'<button id="stdf" style="margin-top:8px;font-size:12px;padding:6px 10px">Brug standardfarver</button>':'')}
+$('serier').addEventListener('input',e=>{let{n,f,g}=e.target.dataset;if(g!==undefined)s.serier[g].g=e.target.value;else if(n!==undefined){s.serier[n].n=e.target.value;let c=felt(-1,n);if(c)c.value=e.target.value}else if(f!==undefined)s.serier[f].f=e.target.value;show();commitSnart()});$('serier').addEventListener('change',e=>{if(e.target.dataset.f!==undefined)serieliste()});
+$('serier').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.id==='stdf')s.serier.forEach(q=>q.f='');else{let q=s.serier[b.dataset.stor];q.stor=!q.stor}serieliste();show();commit();if(b.dataset.stor)$('serier').querySelector('[data-stor="'+b.dataset.stor+'"]').focus()});
+function markliste(){$('mark').innerHTML=s.mark.map((q,i)=>'<div class="mark" data-m="'+i+'"><input class="m1" data-a="tekst" maxlength="80" value="'+esc(q.tekst)+'" placeholder="Fx: Renten stiger" aria-label="Tekst"><input data-a="fra" maxlength="40" value="'+esc(q.fra)+'" placeholder="Fra, fx 2022" aria-label="Fra"><input data-a="til" maxlength="40" value="'+esc(q.til)+'" placeholder="Til (valgfri)" aria-label="Til"><button aria-label="Fjern markeringen">✕</button></div>').join('');$('nymark').disabled=s.mark.length>=MAXM;tjekMark()}
+function tjekMark(){let D=data();document.querySelectorAll('#mark [data-a=fra],#mark [data-a=til]').forEach(e=>{let t=e.value.trim(),p=D.erTid?tid(t):D.P.some(p=>p.t.toLowerCase()===t.toLowerCase());e.setAttribute('aria-invalid',!!t&&D.P.length>0&&!p)})}
+$('mark').addEventListener('input',e=>{let i=e.target.closest('.mark').dataset.m;s.mark[i][e.target.dataset.a]=e.target.value;tjekMark();show();commitSnart()});$('mark').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;s.mark.splice(e.target.closest('.mark').dataset.m,1);markliste();show();commit()});
+$('nymark').onclick=()=>{s.mark.push({fra:'',til:'',tekst:''});markliste();commit();$('mark').lastChild.querySelector('input').focus()};
+
+/* ---------- Visning, fortryd og gentag ---------- */
+function besked(t){$('msg').hidden=!t;$('msg').firstChild.textContent=t||'';}$('msg').lastChild.onclick=()=>besked();
+let tester=false,omdøber='';
+const VNOTE={gruppe:'Alle navne side om side ved hvert tidspunkt.',hver:'Hvert navn får sit eget felt med samme skala.',stabel:'Hele søjlen er summen. Brug den kun, når tallene kan lægges sammen.',procent:'Viser, hvor stor en andel hvert navn udgør.',stabelgruppe:'Skriv under Navne og farver, hvilken søjle hvert navn ligger i.'};
+function show(){tester=false;$('test').setAttribute('aria-pressed',false);let D=data(),S=D.S,n=S.length,ku=s.graf==='kurve',sø=s.graf==='soejler',gr=ku||sø,ta=!gr||s.under,sf=sø&&n?søjleform(D,form()):{hv:''};$('paper').innerHTML=tegn().t;visFaner();
+let delvis=!D.erTid&&s.per.some(p=>tid(p)),fri=s.per.filter((p,i)=>!p.trim()&&s.serier.some(q=>q.k[i]!=null)).length;
+$('status').textContent=[n+(n===1?' navn':' navne')+' · '+D.P.length+(D.P.length===1?' tidspunkt':' tidspunkter'),D.væk.length?'Ikke med, fordi tallet mangler eller ikke er over 0: '+D.væk.join(', '):'',fri?fri+' rækker mangler tidspunkt og er ikke med':'',delvis?'Ikke alle tidspunkter kan læses, så der er lige langt mellem dem':'',ku&&n&&D.P.length<2?'En kurve kræver mindst to tidspunkter':'',ku&&n>6&&!s.serier.some(q=>q.stor)?'Mange kurver er svære at læse. Fremhæv en eller to med ☆':'',sf.hv,sø&&sf.r==='ligge'&&D.P.length>30?'Mange tidspunkter gør grafikken meget høj. Prøv stående':'',sø&&s.vtal&&STABLER.includes(sf.v)&&udeladt?udeladt+' tal er ikke skrevet, fordi stykkerne er for små':'',ta&&n&&s.ret==='tid'&&!tidsbredder(D,FORM[form()].w-82,form()==='smal'?14:15)?'For mange navne til kolonner, så tabellen er vendt':''].filter(Boolean).join(' · ');
+for(let[a,k]of[['v','graf'],['r','retning']])document.querySelectorAll('[data-'+a+']').forEach(b=>{if(b.closest('aside'))b.setAttribute('aria-pressed',b.dataset[a]===s[k])});
+let fl=flere();$('ftitel').hidden=!fl;document.querySelectorAll('[data-tm]').forEach(e=>e.hidden=e.dataset.tm==='f'?s.mode==='egen':!(s.mode==='egen'||s.mode==='begge'&&fl));document.querySelectorAll('[data-tm=f] span').forEach((e,i)=>e.textContent=(fl?'Fælles ':'')+(fl?['overskrift','forklaring']:['Overskrift','Forklaring'])[i]);
+$('funder').hidden=!gr;$('fsoejle').hidden=!sø;$('snote').textContent=VNOTE[s.soejle];$('fbasis').hidden=!['indeks','siden'].includes(s.som);$('fbasis').firstChild.textContent=s.som==='indeks'?'Indeks 100 er':'Siden';$('fenhed').style.visibility=s.som==='tal'?'':'hidden';$('fakse').hidden=!ku||s.som!=='tal';$('fudv').hidden=!gr||s.som!=='tal'||sø&&n>1&&sf.v!=='hver';$('fmark').hidden=!ku;$('ftabel').hidden=!ta;let td=s.ret==='tid';$('fkol').hidden=$('fsort').hidden=$('fmini').hidden=td;$('ftaend').hidden=td||s.som==='siden'||s.som==='forrige';
+let del=pr.tabs.filter(t=>t!==nu&&t.data===nu.data).map(t=>t.name);$('delt').textContent=del.length?'· bruges også i '+del.join(', '):'';
+let B=$('basis'),opt=(s.som==='tal'?[]:data0()).map(p=>'<option value="'+esc(p.t)+'">'+esc(pnavn(p))+'</option>').join('');if(B.dataset.o!==opt){B.innerHTML=opt;B.dataset.o=opt}B.value=[...B.options].some(o=>o.value===s.basis)?s.basis:B.options[0]?.value||'';
+let U=udgiv().length;for(let b of[$('export'),$('mobilvis'),$('test'),...document.querySelectorAll('[data-gem]')])b.disabled=b.dataset.gem==='json'?false:['svg','png'].includes(b.dataset.gem)?!n:!U}
+$('test').onclick=()=>{if(tester)return show();$('paper').innerHTML=iframe();tester=true;$('test').setAttribute('aria-pressed',true)};
+
+/* ---------- Faner i editoren. Den orange streg er den fane, man redigerer ---------- */
+function visFaner(){let L=pr.tabs,st=L.length>1&&først(L.filter(t=>t.visible))?.id;$('faner').innerHTML=L.map(t=>'<div class="fane'+(t===nu?' valgt':'')+(t.visible?'':' skjult')+'" data-t="'+t.id+'">'+(omdøber===t.id?'<input id="fanenavn" maxlength="40" aria-label="Fanens navn" value="'+esc(t.name)+'">':'<button aria-pressed="'+(t===nu)+'" title="Dobbeltklik for at omdøbe">'+esc(t.name)+'</button>'+(t.id===st?'<small>vises først</small>':''))+(t===nu?'<button class="mere3" aria-label="Flere valg for fanen '+esc(t.name)+'">⋯</button>':'')+'</div>').join('')+(L.length<MAXF?'<button id="nyfane">+ Tilføj fane</button>':'')}
+function skiftFane(id){if(id===nu.id)return;commit();pr.aktiv=id;brug(pr);hist[pos]=JSON.stringify(pr);lager();besked();sync()}
+function ændr(fn){commit();fn();brug(pr);for(let d in pr.sæt)if(!pr.tabs.some(t=>t.data===d))delete pr.sæt[d];besked();sync();commit()}
+const ledigt=n=>{let i=1,t=n;while(pr.tabs.some(x=>x.name===t))t=n+' '+ ++i;return t},tilføj=t=>ændr(()=>{pr.tabs.splice(pr.tabs.indexOf(nu)+1,0,t);pr.aktiv=t.id});
+/* Samme tal: fanen deler talsæt. Egne tal og kopi: fanen får sit eget */
+const GN={kurve:'Kurve',soejler:'Søjler',tabel:'Tabel'},samme=g=>tilføj(nyFane(ledigt(GN[g]),nu.data,{graf:g}));
+function egneTal(kopi){let d='d'+mærke();ændr(()=>{pr.sæt[d]=kopi?structuredClone(pr.sæt[nu.data]):nytSæt();let t=nyFane(ledigt(kopi?nu.name:'Graf'),d,kopi?structuredClone(nu.c):{});pr.tabs.splice(pr.tabs.indexOf(nu)+1,0,t);pr.aktiv=t.id})}
+function omdøb(id){omdøber=id;visFaner();$('fanenavn').focus();$('fanenavn').select()}
+function navngiv(gem){if(!omdøber)return;let t=pr.tabs.find(t=>t.id===omdøber),n=$('fanenavn').value.trim();omdøber='';if(gem&&n)t.name=n;show();commit()}
+$('faner').addEventListener('keydown',e=>{if(e.target.id==='fanenavn'&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();navngiv(e.key==='Enter')}});$('faner').addEventListener('focusout',e=>{if(e.target.id==='fanenavn')navngiv(true)});
+const flyt=d=>ændr(()=>{let L=pr.tabs,i=L.indexOf(nu);L.splice(i,1);L.splice(i+d,0,nu)});
+let sidst=['',0];$('faner').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.id==='nyfane')return menu(b,[['Kurve med de samme tal',()=>samme('kurve')],['Søjler med de samme tal',()=>samme('soejler')],['Tabel med de samme tal',()=>samme('tabel')],['Ny grafik med egne tal',()=>egneTal(false)],['Uafhængig kopi af denne fane',()=>egneTal(true)]]);
+let L=pr.tabs,i=L.indexOf(nu),sy=L.filter(t=>t.visible);if(b.className==='mere3')return menu(b,[['Omdøb',()=>omdøb(nu.id)],i>0&&['Flyt til venstre',()=>flyt(-1)],i<L.length-1&&['Flyt til højre',()=>flyt(1)],nu.visible&&sy.length>1&&pr.foerst!==nu.id&&['Vis denne først',()=>ændr(()=>pr.foerst=nu.id)],(!nu.visible||sy.length>1)&&[nu.visible?'Skjul for læseren':'Vis for læseren',()=>ændr(()=>nu.visible=!nu.visible)],L.length>1&&(!nu.visible||sy.length>1)&&['Slet fanen',()=>{let n=nu.name;ændr(()=>{L.splice(i,1);pr.aktiv=L[Math.min(i,L.length-1)].id});besked('Fanen "'+n+'" er slettet. Tryk på Fortryd for at få den tilbage.')}]].filter(Boolean));
+let id=b.closest('.fane').dataset.t,nuT=Date.now(),to=sidst[0]===id&&nuT-sidst[1]<450;sidst=[id,nuT];if(to)omdøb(id);else skiftFane(id)};
+function data0(){let g=s.som;s.som='tal';try{return data().P}finally{s.som=g}}
+let hist=[],pos=-1,zt=0;const LAGER='graf-og-talvaerksted';
+const lager=()=>{try{localStorage.setItem(LAGER,hist[pos])}catch{}};
+function commit(){clearTimeout(zt);let j=JSON.stringify(pr);if(j!==hist[pos]){hist=hist.slice(Math.max(0,pos-198),pos+1);hist.push(j);pos=hist.length-1;lager()}knapper()}
+const knapper=()=>{$('undo').disabled=pos<1;$('redo').disabled=pos>=hist.length-1},commitSnart=()=>{clearTimeout(zt);zt=setTimeout(commit,450)};
+function sync(){show();document.querySelectorAll('[data-s]').forEach(e=>{if(e.id!=='basis')e[e.type==='checkbox'?'checked':'value']=s[e.dataset.s]});ark();serieliste();markliste()}
+function hop(n){commit();if(!hist[pos+n])return;pos+=n;brug(JSON.parse(hist[pos]));lager();knapper();besked();sync()}
+$('undo').onclick=()=>hop(-1);$('redo').onclick=()=>hop(1);addEventListener('pagehide',commit);
+addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||!(e.ctrlKey||e.metaKey)||e.altKey)return;let k=e.key.toLowerCase();if(k==='z'||k==='y'){e.preventDefault();hop(k==='y'||e.shiftKey?1:-1)}});
+document.querySelector('aside').addEventListener('input',e=>{let k=e.target.dataset.s;if(!k)return;s[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;show();if(k==='som'||k==='soejle')serieliste();commitSnart()});
+document.querySelectorAll('aside [data-v]').forEach(b=>b.onclick=()=>{let g=s.graf;s.graf=b.dataset.v;/* Fanen følger med, hvis den stadig har sit automatiske navn */if(new RegExp('^'+GN[g]+'( \\d+)?$').test(nu.name)&&g!==s.graf&&pr.tabs.length>1)nu.name=ledigt(GN[s.graf]);serieliste();show();commit()});document.querySelectorAll('aside [data-r]').forEach(b=>b.onclick=()=>{s.retning=b.dataset.r;show();commit()});
+$('eks').onclick=()=>{commit();brug(EKS());besked('Eksemplet er sat ind. Tryk på Fortryd for at få din egen grafik tilbage.');sync();commit()};$('reset').onclick=()=>{commit();brug(init());besked('Alt er ryddet. Tryk på Fortryd for at få det tilbage.');sync();commit()};
+$('mobilvis').onclick=()=>{$('mobilramme').innerHTML=skærm();$('mobil').showModal()};$('mobilluk').onclick=()=>$('mobil').close();$('mobil').onclose=()=>$('mobilramme').innerHTML='';
+
+/* ---------- Embed-kode ---------- */
+function prepare(){let i=+$('format').value,L=udgiv(),sm=form()==='smal'?'':' På telefoner skifter den selv til den smalle udgave.',fa=L.length>1,tomme=pr.tabs.filter(t=>t.visible&&!L.includes(t));$('format').options[2].disabled=!data().S.length;$('code').value=kode(i);
+$('info').textContent=['Uden scripts. Kræver, at CMS\'et tillader iframe og srcdoc.'+sm,'Uden scripts. Kræver, at CMS\'et tillader SVG og <style>'+(fa?' og radiofelter til fanerne':'')+'.'+sm,'Uden scripts og <style>. Skaleres ned på telefoner, så teksten kan blive lille.'][i]+' · '+Math.ceil(new Blob([$('code').value]).size/1024)+' kB'+(fa&&i<2?' · '+L.length+' faner':'')+(tomme.length&&i<2?' · Uden tal og derfor ikke med: '+tomme.map(t=>t.name).join(', '):'');$('copy').textContent='Kopiér kode';$('code').select()}
+$('export').onclick=()=>{$('format').value='0';$('modal').showModal();prepare()};$('format').onchange=prepare;$('close').onclick=()=>$('modal').close();
+$('copy').onclick=async()=>{let t=$('code');t.select();try{await navigator.clipboard.writeText(t.value);$('copy').textContent='Kopieret ✓'}catch{$('copy').textContent=document.execCommand('copy')?'Kopieret ✓':'Brug ⌘C / Ctrl+C'}};
+
+/* ---------- PDF som ægte vektorer. Læser vores egen SVG og skriver den som PDF, så browserens udskrift ikke er nødvendig ---------- */
+async function pdf(svger){
+let te=t=>Uint8Array.from(t,c=>c.charCodeAt(0)&255),mangler=false,sider=[];
+for(let svg of svger){let doc=new DOMParser().parseFromString(svg,'image/svg+xml').documentElement,[,,vw,vh]=doc.getAttribute('viewBox').split(' ').map(Number),k=.75,PW=vw*k,PH=vh*k, /* siden har grafikkens egen størrelse */
+ud=['q '+k.toFixed(5)+' 0 0 '+(-k).toFixed(5)+' '+'0 '+PH.toFixed(2)+' cm'];
+let n=v=>+(+v).toFixed(2)+'',rgb=c=>{c=c==='white'?'#ffffff':c;return[1,3,5].map(i=>+(parseInt(c.slice(i,i+2),16)/255).toFixed(3)).join(' ')};
+let W1252={'€':128,'‚':130,'„':132,'…':133,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'›':155,'œ':156,'ž':158};
+let tekst=t=>[...t].map(c=>{let v=W1252[c]??c.codePointAt(0);if(v>255||v>127&&v<160&&!W1252[c]){mangler=true;v=63}return v.toString(16).padStart(2,'0')}).join('');
+let rk=(x,y,w,h,r)=>{let q=r*.4477;return r?[n(x+r)+' '+n(y)+' m',n(x+w-r)+' '+n(y)+' l',[x+w-q,y,x+w,y+q,x+w,y+r].map(n).join(' ')+' c',n(x+w)+' '+n(y+h-r)+' l',[x+w,y+h-q,x+w-q,y+h,x+w-r,y+h].map(n).join(' ')+' c',n(x+r)+' '+n(y+h)+' l',[x+q,y+h,x,y+h-q,x,y+h-r].map(n).join(' ')+' c',n(x)+' '+n(y+r)+' l',[x,y+q,x+q,y,x+r,y].map(n).join(' ')+' c h'].join(' '):[x,y,w,h].map(n).join(' ')+' re'};
+function sti(d){let t=d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)/g)||[],i=0,o=[],x=0,y=0,sx=0,sy=0,qx=0,qy=0,c='';let tal=()=>+t[i++];
+while(i<t.length){if(/[a-zA-Z]/.test(t[i]))c=t[i++];let r=c>='a',C=c.toUpperCase(),a=r?x:0,b=r?y:0;
+if(C==='M'){x=a+tal();y=b+tal();sx=x;sy=y;o.push(n(x)+' '+n(y)+' m');c=r?'l':'L'}else if(C==='L'){x=a+tal();y=b+tal();o.push(n(x)+' '+n(y)+' l')}else if(C==='H'){x=a+tal();o.push(n(x)+' '+n(y)+' l')}else if(C==='V'){y=b+tal();o.push(n(x)+' '+n(y)+' l')}
+else if(C==='C'||C==='S'){let p=C==='C'?[a+tal(),b+tal()]:[2*x-qx,2*y-qy];qx=a+tal();qy=b+tal();x=a+tal();y=b+tal();o.push([...p,qx,qy,x,y].map(n).join(' ')+' c')}else if(C==='Z'){x=sx;y=sy;o.push('h')}else throw Error('Ukendt sti '+c)}return o.join('\n')}
+function gå(e,arv){let g=a=>e.getAttribute(a),st={...arv};for(let a of['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','stroke-dasharray','fill-rule'])if(g(a)!=null)st[a]=g(a);
+let tf=g('transform'),nest=e.tagName==='svg'&&e!==doc,op=tf||nest;if(op)ud.push('q');
+if(nest)ud.push('1 0 0 1 '+g('x')+' '+g('y')+' cm 0 0 '+g('width')+' '+g('height')+' re W n');
+for(let[,f,v]of(tf||'').matchAll(/(\w+)\(([^)]*)\)/g)){let[a,b=0,c=0]=v.trim().split(/[\s,]+/).map(Number);if(f==='scale')ud.push(a+' 0 0 '+a+' 0 0 cm');else if(f==='translate')ud.push('1 0 0 1 '+a+' '+b+' cm');else{let q=a*Math.PI/180,C=Math.cos(q),S=Math.sin(q);ud.push([C,S,-S,C,b-b*C+c*S,c-b*S-c*C].map(v=>+v.toFixed(5)).join(' ')+' cm')}}
+let F=st.fill!=='none',S=st.stroke&&st.stroke!=='none',mal=()=>{if(F)ud.push(rgb(st.fill)+' rg');if(S)ud.push(rgb(st.stroke)+' RG '+(st['stroke-width']||1)+' w '+(st['stroke-linecap']==='round'?1:0)+' J '+(st['stroke-linejoin']==='round'?1:0)+' j ['+(st['stroke-dasharray']||'')+'] 0 d')},slut=F&&S?(st['fill-rule']==='evenodd'?'B*':'B'):F?(st['fill-rule']==='evenodd'?'f*':'f'):S?'S':'n',t=e.tagName;
+if(t==='path'){mal();ud.push(sti(g('d')),slut)}
+else if(t==='rect'){mal();let p=(a,m)=>{let v=g(a)||'0';return v.endsWith('%')?parseFloat(v)/100*m:+v};ud.push(rk(p('x',vw),p('y',vh),p('width',vw),p('height',vh),+g('rx')||0),slut)}
+else if(t==='circle'){mal();let r=+g('r');ud.push(rk((+g('cx')||0)-r,(+g('cy')||0)-r,2*r,2*r,r),slut)}
+else if(t==='text'){let z=+g('font-size'),fed=+g('font-weight')>=600,sk=+g('letter-spacing')||0,T=e.textContent;ctx.font=(fed?'bold ':'')+z+'px Helvetica,Arial,sans-serif';let w=ctx.measureText(T).width+sk*T.length,x=+g('x')-(g('text-anchor')==='middle'?w/2:g('text-anchor')==='end'?w:0);mal();
+let skriv=m=>ud.push('BT /F'+(g('font-style')==='italic'?3:fed?2:1)+' '+z+' Tf '+sk+' Tc '+m+' Tr 1 0 0 -1 '+n(x)+' '+g('y')+' Tm <'+tekst(T)+'> Tj ET');if(S)skriv(1);skriv(0)}
+for(let b of e.children)gå(b,st);if(op)ud.push('Q')}
+gå(doc,{fill:'#000000'});ud.push('Q');
+sider.push({PW,PH,ind:await strøm(te(ud.join('\n')),new CompressionStream('deflate'))})}
+/* Objekt 1-6 er fælles. Derefter har hver side to: selve siden og dens indhold */
+let nr=i=>7+2*i,obj=['<</Type/Catalog/Pages 2 0 R/Lang(da)>>','<</Type/Pages/Kids['+sider.map((_,i)=>nr(i)+' 0 R').join(' ')+']/Count '+sider.length+'>>',...['Helvetica','Helvetica-Bold','Helvetica-Oblique'].map(f=>'<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>'),'<</Title<feff'+[...titel()].flatMap(c=>[...Array(c.length).keys()].map(i=>c.charCodeAt(i).toString(16).padStart(4,'0'))).join('')+'>/Producer(Graf- og talvaerksted)>>'];
+sider.forEach(({PW,PH,ind},i)=>obj.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Contents '+(nr(i)+1)+' 0 R/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>>>>>',ind));
+let dele=[te('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n')],p=dele[0].length,off=[],skub=b=>{dele.push(b);p+=b.length};
+obj.forEach((o,i)=>{off.push(p);if(typeof o==='string')skub(te(i+1+' 0 obj\n'+o+'\nendobj\n'));else{skub(te(i+1+' 0 obj\n<</Length '+o.length+'/Filter/FlateDecode>>\nstream\n'));skub(o);skub(te('\nendstream\nendobj\n'))}});
+let x=p;skub(te('xref\n0 '+(obj.length+1)+'\n0000000000 65535 f \n'+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(obj.length+1)+'/Root 1 0 R/Info 6 0 R>>\nstartxref\n'+x+'\n%%EOF'));
+if(mangler)besked('PDF-filen er gemt, men et eller flere tegn (fx emoji) kan ikke vises i PDF og er erstattet af "?".');
+return new Blob(dele,{type:'application/pdf'})}
+
+/* ---------- Filer ---------- */
+const strøm=(b,T)=>new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer().then(x=>new Uint8Array(x));
+function save(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(ext==='json'?'Graf-projekt':s.graf==='tabel'?'Tabel':'Graf')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const GEM={svg:()=>new Blob([tegn().t],{type:'image/svg+xml;charset=utf-8'}),pdf:alle=>pdf(alle?udgiv().map(t=>med(t,()=>tegn().t)):[tegn().t]),
+html:()=>new Blob([side(skærm(),'max-width:'+FORM[form()].w+'px;margin:auto')],{type:'text/html;charset=utf-8'}),
+json:()=>new Blob([JSON.stringify({format:'datadrys-projekt',version:1,data:pr},null,1)],{type:'application/json'}),
+png:()=>new Promise((ok,nej)=>{let g=tegn(),k=Math.min(g.w<500?4:2.5,16000/g.h),img=new Image(),cv=document.createElement('canvas');cv.width=Math.round(g.w*k);cv.height=Math.round(g.h*k);img.onload=()=>{cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(img.src);cv.toBlob(b=>b?ok(b):nej(),'image/png')};img.onerror=nej;
+img.src=URL.createObjectURL(new Blob([g.t.replace('width="100%"','width="'+cv.width+'" height="'+cv.height+'"').replace(/style="[^"]*"/,'')],{type:'image/svg+xml;charset=utf-8'}))})};
+async function gemFil(b,alle){b.disabled=true;try{save(await GEM[b.dataset.gem](alle),b.dataset.gem)}catch{besked('Filen kunne ikke gemmes i denne browser.')}b.disabled=false}
+/* SVG og PNG er den aktuelle fane. PDF kan have alle som hver sin side, og HTML er den samlede grafik */
+const lukMenu=()=>$('menu')?.remove();addEventListener('pointerdown',e=>{if(!e.target.closest('#menu'))lukMenu()},true);addEventListener('keydown',e=>{if(e.key==='Escape')lukMenu()});
+function menu(anker,P){lukMenu();let d=document.createElement('div'),b=anker.getBoundingClientRect();d.id='menu';for(let[t,f]of P){let k=document.createElement('button');k.textContent=t;k.onclick=()=>{lukMenu();f()};d.append(k)}document.body.append(d);d.style.left=clamp(b.left,8,innerWidth-d.offsetWidth-8)+'px';d.style.top=(b.bottom+d.offsetHeight+8>innerHeight?b.top-d.offsetHeight-4:b.bottom+4)+'px';d.firstChild.focus()}
+document.querySelectorAll('[data-gem]').forEach(b=>b.onclick=()=>{let n=data().S.length;if(b.dataset.gem==='pdf'&&(udgiv().length>1||!n))menu(b,[...(n?[['Aktuel fane',()=>gemFil(b,false)]]:[]),['Alle faner som hver sin side',()=>gemFil(b,true)]]);else gemFil(b,false)});
+/* Kontrollerer et projekt udefra. Returnerer en ren kopi eller null */
+function tjek(d){let t=(v,n)=>typeof v==='string'?v.slice(0,n):'',ob=v=>v&&typeof v==='object';if(!ob(d)||d.v!==1||!Array.isArray(d.tabs)||!ob(d.sæt))return null;let r=init(),N={};r.sæt={};
+let felter=(ud,ind,K)=>{document.querySelectorAll('[data-s]').forEach(e=>{let k=e.dataset.s,v=ind[k];if(!K(k))return;if(e.type==='checkbox'){if(typeof v==='boolean')ud[k]=v}else if(e.id==='basis')ud[k]=t(v,40);else if(e.tagName==='SELECT'){if([...e.options].some(o=>o.value===v))ud[k]=v}else ud[k]=t(v,e.maxLength)});return ud};
+felter(r,d,k=>PRK.includes(k));for(let[g,q]of Object.entries(d.sæt).slice(0,MAXF)){if(!ob(q)||!Array.isArray(q.per)||!Array.isArray(q.serier))return null;let id='d'+mærke(),x=felter(nytSæt(),q,k=>SÆTK.includes(k));x.per=q.per.slice(0,MAXP).map(p=>t(p,40));x.serier=q.serier.slice(0,MAXS).filter(ob).map(q=>({n:t(q.n,60),f:/^#[0-9a-f]{6}$/i.test(q.f)?q.f:'',g:t(q.g,20),stor:q.stor===true,k:x.per.map((_,i)=>Number.isFinite(q.k?.[i])?q.k[i]:null)}));if(!x.per.length||!x.serier.length){let y=nytSæt();x.per=y.per;x.serier=y.serier}N[g]=id;r.sæt[id]=x}
+let nyId={};r.tabs=d.tabs.slice(0,MAXF).filter(x=>ob(x)&&ob(x.c)&&Object.hasOwn(N,x.data)).map(x=>{let f=nyFane(t(x.name,40).trim()||'Graf',N[x.data]);felter(f.c,x.c,k=>!PRK.includes(k)&&!SÆTK.includes(k));if(Object.hasOwn(GN,x.c.graf))f.c.graf=x.c.graf;if(x.c.retning==='ligge')f.c.retning='ligge';if(Array.isArray(x.c.mark))f.c.mark=x.c.mark.slice(0,MAXM).filter(ob).map(q=>({fra:t(q.fra,40),til:t(q.til,40),tekst:t(q.tekst,80)}));f.visible=x.visible!==false;nyId[x.id]=f.id;return f});
+if(!r.tabs.length)return null;if(!r.tabs.some(x=>x.visible))r.tabs[0].visible=true;let find=i=>Object.hasOwn(nyId,i)?nyId[i]:r.tabs[0].id;r.aktiv=find(d.aktiv);r.foerst=find(d.foerst);return r}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;let d;try{d=JSON.parse(await f.text())}catch{}let r=d?.format==='datadrys-projekt'?tjek(d.data):null;if(!r)return besked('Filen kan ikke læses. Vælg en projektfil, der er gemt med "Gem projekt" i Graf- og talværksted.');commit();brug(r);besked();sync();commit()};
+
+/* ---------- Start. Det seneste arbejde ligger i browseren ---------- */
+$('version').textContent='Udviklet af RH - version '+VERSION;
+try{let r=tjek(JSON.parse(localStorage.getItem(LAGER)));if(r)brug(r)}catch{}
+sync();hist=[JSON.stringify(pr)];pos=0;knapper();
+</script>
